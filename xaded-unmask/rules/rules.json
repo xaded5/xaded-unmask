@@ -1,0 +1,671 @@
+[
+  {
+    "id": "NAME-01",
+    "category": "NAME",
+    "name": "mentions known malware by name",
+    "pattern": "\\b(AsyncRAT|Quasar ?RAT|njRAT|DcRat|Remcos|NanoCore|XWorm|VenomRAT|DarkComet|BitRAT|Warzone ?RAT|SpyNote|hVNC|StormKitty|Stealerium|LummaC2|RedLine ?Stealer|Umbral ?Stealer|Blank ?Grabber|Luna ?Grabber|Phemedrone|Rhadamanthys|Raccoon ?Stealer|Vidar ?Stealer|Creal ?Stealer)\\b",
+    "words": [
+      "asyncrat",
+      "quasar",
+      "njrat",
+      "dcrat",
+      "remcos",
+      "nanocore",
+      "xworm",
+      "venomrat",
+      "darkcomet",
+      "bitrat",
+      "warzone",
+      "spynote",
+      "hvnc",
+      "stormkitty",
+      "stealerium",
+      "lummac2",
+      "redline",
+      "umbral",
+      "blank grabber",
+      "blankgrabber",
+      "luna grabber",
+      "lunagrabber",
+      "phemedrone",
+      "rhadamanthys",
+      "raccoon",
+      "vidar",
+      "creal"
+    ],
+    "group": "name",
+    "strength": "medium",
+    "example": "Async~RAT",
+    "severity": "high",
+    "why": "Malware sometimes carries its own name.",
+    "stronger": "Code that belongs to that trojan, or stealing or key logging code next to the name.",
+    "weaker": "It lists many trojan names, like antivirus tools do, or it is a guide or changelog."
+  },
+  {
+    "id": "CODE-01",
+    "category": "CODE",
+    "name": "carries code that only a known trojan has",
+    "pattern": "(AsyncMutex_\\w{4,}|\\bPaste_bin\\b|\\bHos_ts\\b|\\bBS_OD\\b|\\bServersignature\\b|\\bBDOS\\b|DcRatMutex\\w*|<Xwormmm>|XWorm V\\d|Quasar\\.Client\\.(?!js)\\w+|Quasar\\.Common\\.(?!js)\\w+|NanoCore\\.ClientPlugin\\w*|Remcos[ _]Mutex\\w*|Remcos restarted|VenomRATByVenom|AVE_MARIA|warzone160|#KCMDDC\\d+#?|njRAT v?\\d|BitRAT \\d|RedLine\\.Reburn|Umbral\\.payload|StormKitty\\.\\w+|Stealerium\\.\\w+)",
+    "words": [
+      "redline.reburn",
+      "umbral.payload",
+      "stormkitty.",
+      "stealerium.",
+      "asyncmutex_",
+      "paste_bin",
+      "hos_ts",
+      "bs_od",
+      "serversignature",
+      "bdos",
+      "dcratmutex",
+      "<xwormmm>",
+      "xworm v",
+      "quasar.c",
+      "nanocore.clientplugin",
+      "remcos_mutex",
+      "remcos mutex",
+      "remcos restarted",
+      "venomratbyvenom",
+      "ave_maria",
+      "warzone160",
+      "#kcmddc",
+      "njrat",
+      "bitrat "
+    ],
+    "group": "known-code",
+    "strength": "proof",
+    "example": "<Xworm~mm>",
+    "severity": "critical",
+    "why": "This exact text is only found inside that trojan.",
+    "stronger": "Any sending, stealing or hiding code around it.",
+    "weaker": "The file is an antivirus or research tool that has the text only to detect it."
+  },
+  {
+    "id": "RAT-01",
+    "category": "RAT",
+    "name": "uses a free tunnel or dynamic DNS address",
+    "pattern": "(\\.ngrok\\.io|\\.ngrok-free\\.app|duckdns\\.org|portmap\\.(io|host)|playit\\.gg|\\.no-ip\\.(org|biz)|hopto\\.org|ddns\\.net)",
+    "words": [
+      ".ngrok.io",
+      ".ngrok-free.app",
+      "duckdns.org",
+      "portmap.io",
+      "portmap.host",
+      "playit.gg",
+      ".no-ip.",
+      "hopto.org",
+      "ddns.net"
+    ],
+    "group": "remote-address",
+    "strength": "strong",
+    "example": "abc.duck~dns.org",
+    "severity": "high",
+    "why": "Remote access trojans use these addresses so their owner can move without being found.",
+    "stronger": "Hidden commands together with key logging, stolen logins or a sending address.",
+    "weaker": "It is a game server, a tunnel tool or a developer app you set up."
+  },
+  {
+    "id": "RAT-02",
+    "category": "RAT",
+    "name": "can capture your screen",
+    "pattern": "(CopyFromScreen|capCreateCaptureWindow)",
+    "words": [
+      "copyfromscreen",
+      "capcreatecapturewindow"
+    ],
+    "group": "screen",
+    "strength": "weak",
+    "example": "CopyFrom~Screen",
+    "severity": "medium",
+    "why": "A trojan can use it to watch what you do.",
+    "stronger": "Hidden commands and a remote address in the same file.",
+    "weaker": "It is a recorder, an overlay, a macro or a chat app."
+  },
+  {
+    "id": "RAT-03",
+    "category": "RAT",
+    "name": "can run hidden commands",
+    "pattern": "(cmd\\.exe /c |powershell(\\.exe)? .{0,20}-(w|windowstyle) hidden)",
+    "words": [
+      "cmd.exe /c ",
+      "hidden"
+    ],
+    "group": "hidden-commands",
+    "strength": "medium",
+    "example": "cmd.exe /~c whoami",
+    "severity": "medium",
+    "why": "Malware runs commands in a hidden window so you see nothing.",
+    "stronger": "A remote address and stolen data in the same file.",
+    "weaker": "Installers, launchers and updaters do this too."
+  },
+  {
+    "id": "RAT-04",
+    "category": "RAT",
+    "name": "downloads its settings from a paste site",
+    "pattern": "(pastebin\\.com/raw|paste\\.ee/r/|rentry\\.co/)",
+    "words": [
+      "pastebin.com/raw",
+      "paste.ee/r/",
+      "rentry.co/"
+    ],
+    "group": "remote-config",
+    "strength": "medium",
+    "example": "https://paste~bin.com/raw/abc",
+    "severity": "medium",
+    "why": "Malware can fetch new orders from a paste site.",
+    "stronger": "Hidden commands and a sending address in the same file.",
+    "weaker": "Script hubs and cheats use paste sites for keys and updates."
+  },
+  {
+    "id": "KEY-01",
+    "category": "KEY",
+    "name": "hooks into the keyboard",
+    "pattern": "(SetWindowsHookEx|GetRawInputData)",
+    "words": [
+      "setwindowshookex",
+      "getrawinputdata"
+    ],
+    "group": "keyboard",
+    "strength": "medium",
+    "example": "SetWindows~HookEx",
+    "severity": "medium",
+    "why": "A program that hooks the keyboard can see everything you type.",
+    "stronger": "It also saves the keys and sends them somewhere.",
+    "weaker": "It is a macro, hotkey, chat or accessibility app."
+  },
+  {
+    "id": "KEY-02",
+    "category": "KEY",
+    "name": "reads key presses",
+    "pattern": "GetAsyncKeyState",
+    "words": [
+      "getasynckeystate"
+    ],
+    "group": "keyboard",
+    "strength": "weak",
+    "example": "GetAsync~KeyState",
+    "severity": "low",
+    "why": "It can tell which keys are pressed.",
+    "stronger": "It also saves the keys and sends them somewhere.",
+    "weaker": "Nearly every game, cheat menu and hotkey app does this."
+  },
+  {
+    "id": "LOG-01",
+    "category": "LOG",
+    "name": "saves typed keys to a log",
+    "pattern": "((?<!(tls|ssl|nss|secrets?|openssl)[ _-])\\bkey ?logger\\b|(?<!(tls|ssl|nss|secrets?|openssl)[ _-])\\bkeylogs?\\.(txt|log|dat|html)\\b|\\bkey ?logs?\\.(txt|dat|html)\\b|keystrokes? ?(log|captur|record)|log(ged|ging)? ?keystrokes?)",
+    "words": [
+      "keylog",
+      "key log",
+      "keystroke"
+    ],
+    "group": "key-log",
+    "strength": "strong",
+    "example": "key~logs.txt",
+    "severity": "high",
+    "why": "Saving typed keys is the main job of a keylogger.",
+    "stronger": "A keyboard hook and a place to send the log.",
+    "weaker": "The text is about TLS or debug key logs, or it is a macro recorder."
+  },
+  {
+    "id": "LOG-02",
+    "category": "LOG",
+    "name": "marks special keys in a log",
+    "pattern": "\\[(ENTER|BACKSPACE|CAPSLOCK)\\]",
+    "words": [
+      "[enter]",
+      "[backspace]",
+      "[capslock]"
+    ],
+    "group": "key-log",
+    "strength": "medium",
+    "example": "[BACK~SPACE]",
+    "severity": "medium",
+    "why": "Keyloggers write marks like this between the typed letters.",
+    "stronger": "A keyboard hook and a place to send the log.",
+    "weaker": "It is an app that shows or edits hotkeys."
+  },
+  {
+    "id": "SEND-01",
+    "category": "EXFIL",
+    "name": "sends data to a Discord webhook",
+    "pattern": "discord(app)?\\.com/api/webhooks/",
+    "words": [
+      ".com/api/webhooks/"
+    ],
+    "group": "sends-out",
+    "strength": "medium",
+    "example": "https://discord.com/api/web~hooks/",
+    "severity": "medium",
+    "why": "Stealers often send stolen data to a Discord webhook.",
+    "stronger": "Saved passwords, login tokens or a key log in the same file.",
+    "weaker": "Bots, script hubs and crash reporters use webhooks too."
+  },
+  {
+    "id": "SEND-02",
+    "category": "HOOKURL",
+    "name": "has a complete Discord webhook address built in",
+    "pattern": "api/webhooks/\\d{17,20}/[\\w-]{40,}",
+    "words": [
+      "api/webhooks/"
+    ],
+    "group": "sends-out",
+    "strength": "strong",
+    "example": "https://discord.com/api/web~hooks/123456789012345678/aB3_aB3_aB3_aB3_aB3_aB3_aB3_aB3_aB3_aB3_aB3_aB3_aB3_aB3_aB3_aB3_aB3_",
+    "severity": "medium",
+    "why": "A complete address is ready to receive data.",
+    "stronger": "Saved passwords, login tokens or a key log in the same file.",
+    "weaker": "It only posts updates or error reports to the maker."
+  },
+  {
+    "id": "CTX-01",
+    "category": "ENGINE",
+    "name": "contains a web browser engine",
+    "pattern": "(third_party/blink|chrome_100_percent|libcef\\.dll|Chromium Embedded)",
+    "words": [
+      "third_party/blink",
+      "chrome_100_percent",
+      "libcef.dll",
+      "chromium embedded"
+    ],
+    "group": "browser-engine",
+    "strength": "context",
+    "example": "chrome_100_~percent",
+    "severity": "none",
+    "why": "It only tells us a web browser is built in.",
+    "stronger": "Nothing. This is never a sign of malware.",
+    "weaker": "It already makes password and cookie text less suspicious, because browsers have it."
+  },
+  {
+    "id": "SEND-03",
+    "category": "EXFIL",
+    "name": "sends data to a Telegram bot",
+    "pattern": "api\\.telegram\\.org/bot",
+    "words": [
+      "api.telegram.org/bot"
+    ],
+    "group": "sends-out",
+    "strength": "medium",
+    "example": "https://api.tele~gram.org/bot",
+    "severity": "medium",
+    "why": "Stealers and trojans often report to a Telegram bot.",
+    "stronger": "Saved passwords, login tokens or a key log in the same file.",
+    "weaker": "It is a bot or an app that sends you notifications."
+  },
+  {
+    "id": "SEND-04",
+    "category": "EXFIL",
+    "name": "can send email",
+    "pattern": "smtp\\.(gmail|office365|mail|yandex|outlook)",
+    "words": [
+      "smtp."
+    ],
+    "group": "sends-out",
+    "strength": "weak",
+    "example": "smtp.gm~ail.com",
+    "severity": "low",
+    "why": "Older keyloggers send their log by email.",
+    "stronger": "A keyboard hook and a key log in the same file.",
+    "weaker": "Many normal apps can send email."
+  },
+  {
+    "id": "STEAL-01",
+    "category": "STEAL",
+    "name": "goes after your Roblox login cookie",
+    "pattern": "\\.ROBLOSECURITY",
+    "words": [
+      ".roblosecurity"
+    ],
+    "group": "roblox-login",
+    "strength": "medium",
+    "example": ".ROBLO~SECURITY",
+    "severity": "high",
+    "why": "Anyone with this cookie can use your Roblox account without the password.",
+    "stronger": "A sending address, or other logins being taken too.",
+    "weaker": "It is an account manager that handles the cookie you gave it."
+  },
+  {
+    "id": "STEAL-02",
+    "category": "STEAL",
+    "name": "goes after saved browser passwords",
+    "pattern": "(password_value|\\bLogin Data\\b)",
+    "words": [
+      "password_value",
+      "login data"
+    ],
+    "group": "browser-data",
+    "strength": "medium",
+    "example": "Login ~Data",
+    "severity": "high",
+    "why": "This is the file where browsers keep your saved passwords.",
+    "stronger": "A sending address, or more kinds of logins being taken.",
+    "weaker": "It is a browser, a password manager, a backup or a cleaning tool."
+  },
+  {
+    "id": "STEAL-03",
+    "category": "STEAL",
+    "name": "reads browser cookies",
+    "pattern": "(encrypted_value|Network\\\\Cookies)",
+    "words": [
+      "encrypted_value",
+      "network\\cookies"
+    ],
+    "group": "browser-data",
+    "strength": "medium",
+    "example": "encrypted_~value",
+    "severity": "high",
+    "why": "Browser cookies can be used to get into your accounts.",
+    "stronger": "A sending address, or more kinds of logins being taken.",
+    "weaker": "It is a browser, or a tool that imports your own cookies."
+  },
+  {
+    "id": "STEAL-04",
+    "category": "STEAL",
+    "name": "goes after Discord login tokens",
+    "pattern": "(Local Storage\\\\leveldb|dQw4w9WgXcQ:)",
+    "words": [
+      "local storage\\leveldb",
+      "dqw4w9wgxcq:"
+    ],
+    "group": "discord-login",
+    "strength": "medium",
+    "example": "Local Storage\\level~db",
+    "severity": "high",
+    "why": "This is where Discord keeps your login.",
+    "stronger": "A sending address, or more kinds of logins being taken.",
+    "weaker": "It is a Discord mod, a backup or a cleaning tool."
+  },
+  {
+    "id": "STEAL-05",
+    "category": "STEAL",
+    "name": "unlocks browser encryption keys",
+    "pattern": "(encrypted_key|CryptUnprotectData)",
+    "words": [
+      "encrypted_key",
+      "cryptunprotectdata"
+    ],
+    "group": "unlock-keys",
+    "strength": "weak",
+    "example": "CryptUnprotect~Data",
+    "severity": "low",
+    "why": "Stealers need it to read saved passwords.",
+    "stronger": "It also opens the password or cookie files and sends them out.",
+    "weaker": "Windows apps use it every day to protect their own data."
+  },
+  {
+    "id": "STEAL-06",
+    "category": "STEAL",
+    "name": "goes after crypto wallets",
+    "pattern": "(wallet\\.dat|exodus\\.wallet|\\\\Electrum\\\\wallets|nkbihfbeogaeaoehlefnkodbefgpgknn)",
+    "words": [
+      "wallet.dat",
+      "exodus.wallet",
+      "\\electrum\\wallets",
+      "nkbihfbeogaeaoehlefnkodbefgpgknn"
+    ],
+    "group": "wallets",
+    "strength": "medium",
+    "example": "wallet~.dat",
+    "severity": "high",
+    "why": "Whoever has these files can take the crypto in them.",
+    "stronger": "A sending address, or more kinds of logins being taken.",
+    "weaker": "It is a wallet or a backup tool."
+  },
+  {
+    "id": "MINE-01",
+    "category": "MINER",
+    "name": "connects to a mining pool",
+    "pattern": "stratum\\+(tcp|ssl|tls)://",
+    "words": [
+      "stratum+"
+    ],
+    "group": "mining",
+    "strength": "strong",
+    "example": "stratum+~tcp://pool:3333",
+    "severity": "medium",
+    "why": "It can use your PC to earn crypto for someone.",
+    "stronger": "It also hides from Defender, or nobody told you it mines.",
+    "weaker": "You installed a miner on purpose."
+  },
+  {
+    "id": "MINE-02",
+    "category": "MINER",
+    "name": "contains miner settings",
+    "pattern": "(--donate-level|--cpu-max-threads-hint|\"donate-level\")",
+    "words": [
+      "--donate-level",
+      "--cpu-max-threads-hint",
+      "\"donate-level\""
+    ],
+    "group": "mining",
+    "strength": "medium",
+    "example": "--donate-~level",
+    "severity": "medium",
+    "why": "These settings only make sense for a miner.",
+    "stronger": "It also hides from Defender, or nobody told you it mines.",
+    "weaker": "You installed a miner on purpose."
+  },
+  {
+    "id": "MINE-03",
+    "category": "MINER",
+    "name": "names a miner or mining pool",
+    "pattern": "\\b(xmrig|moneroocean|supportxmr|nanopool|unmineable|nicehash|c3pool|hashvault)\\b",
+    "words": [
+      "xmrig",
+      "moneroocean",
+      "supportxmr",
+      "nanopool",
+      "unmineable",
+      "nicehash",
+      "c3pool",
+      "hashvault"
+    ],
+    "group": "mining",
+    "strength": "medium",
+    "example": "xm~rig",
+    "severity": "medium",
+    "why": "The name of a known miner or pool is inside.",
+    "stronger": "Mining settings or a pool address, and signs of hiding.",
+    "weaker": "It is a miner you installed, or a tool that blocks miners."
+  },
+  {
+    "id": "LOCK-01",
+    "category": "LOCK",
+    "name": "deletes Windows backup copies",
+    "pattern": "(vssadmin(\\.exe)?\\s+delete\\s+shadows|wbadmin(\\.exe)?\\s+delete|shadowcopy\\s+delete|recoveryenabled\\s+no)",
+    "words": [
+      "vssadmin",
+      "wbadmin",
+      "shadowcopy",
+      "recoveryenabled"
+    ],
+    "group": "backup-wipe",
+    "strength": "strong",
+    "example": "vssadmin delete ~shadows /all",
+    "severity": "critical",
+    "why": "Ransomware deletes backups so you can not get your files back.",
+    "stronger": "A ransom note, or encryption next to turning off protection.",
+    "weaker": "It is a backup, cleaning or system tool."
+  },
+  {
+    "id": "LOCK-02",
+    "category": "LOCK",
+    "name": "contains ransom note wording",
+    "pattern": "(your (important )?files (have been|are) encrypted|to decrypt your files|send .{0,30}bitcoin)",
+    "words": [
+      "been encrypted",
+      "are encrypted",
+      "to decrypt your files",
+      "bitcoin"
+    ],
+    "group": "ransom-note",
+    "strength": "medium",
+    "example": "your files have been ~encrypted",
+    "severity": "critical",
+    "why": "This is how ransomware asks for money.",
+    "stronger": "It also deletes backups or encrypts files.",
+    "weaker": "It is a tool or article about ransomware."
+  },
+  {
+    "id": "LOCK-03",
+    "category": "LOCK",
+    "name": "encrypts files",
+    "pattern": "(RijndaelManaged|AesCryptoServiceProvider|CryptEncrypt)",
+    "words": [
+      "rijndaelmanaged",
+      "aescryptoserviceprovider",
+      "cryptencrypt"
+    ],
+    "group": "encryption",
+    "strength": "weak",
+    "example": "AesCryptoService~Provider",
+    "severity": "low",
+    "why": "Ransomware needs encryption to lock files.",
+    "stronger": "A ransom note and deleted backups in the same file.",
+    "weaker": "Nearly every app that protects data uses it."
+  },
+  {
+    "id": "EVADE-01",
+    "category": "EVADE",
+    "name": "turns off or weakens Windows Defender",
+    "pattern": "(Add-MpPreference\\s+-Exclusion|-DisableRealtimeMonitoring\\s+\\$?true|DisableAntiSpyware)",
+    "words": [
+      "add-mppreference",
+      "-disablerealtimemonitoring",
+      "disableantispyware"
+    ],
+    "group": "defender-off",
+    "strength": "strong",
+    "example": "Add-MpPreference -Exclusion~Path C:\\",
+    "severity": "high",
+    "why": "Malware does this so it is not caught.",
+    "stronger": "Mining, stealing or sending code in the same file.",
+    "weaker": "It is a Windows tweak tool, or an installer that adds an exclusion for itself."
+  },
+  {
+    "id": "EVADE-02",
+    "category": "EVADE",
+    "name": "turns off the firewall",
+    "pattern": "netsh\\s+advfirewall\\s+set\\s+\\w+\\s+state\\s+off",
+    "words": [
+      "advfirewall"
+    ],
+    "group": "firewall-off",
+    "strength": "medium",
+    "example": "netsh advfirewall set allprofiles state ~off",
+    "severity": "medium",
+    "why": "It can open the way for someone outside.",
+    "stronger": "A remote address or hidden commands in the same file.",
+    "weaker": "It is a network or tweak tool."
+  },
+  {
+    "id": "START-01",
+    "category": "PERSIST",
+    "name": "adds itself to startup",
+    "pattern": "(CurrentVersion\\\\Run\\b|schtasks(\\.exe)?\\s+/create)",
+    "words": [
+      "currentversion\\run",
+      "schtasks"
+    ],
+    "group": "startup",
+    "strength": "weak",
+    "example": "Software\\Microsoft\\Windows\\CurrentVersion\\R~un",
+    "severity": "low",
+    "why": "Malware wants to come back after a restart.",
+    "stronger": "Stealing, key logging or mining code in the same file.",
+    "weaker": "Most chat apps, launchers and drivers start with Windows."
+  },
+  {
+    "id": "MOD-01",
+    "category": "MOD",
+    "name": "reads or changes another program's memory",
+    "pattern": "(WriteProcessMemory|VirtualAllocEx|CreateRemoteThread|NtWriteVirtualMemory)",
+    "words": [
+      "writeprocessmemory",
+      "virtualallocex",
+      "createremotethread",
+      "ntwritevirtualmemory"
+    ],
+    "group": "injection",
+    "strength": "weak",
+    "example": "WriteProcess~Memory",
+    "severity": "low",
+    "why": "Malware can hide inside another program this way.",
+    "stronger": "Stealing, key logging or trojan code in the same file.",
+    "weaker": "Cheats, overlays, trainers and debuggers all need it."
+  },
+  {
+    "id": "MOD-02",
+    "category": "MOD",
+    "name": "changes Roblox settings files",
+    "pattern": "ClientAppSettings\\.json",
+    "words": [
+      "clientappsettings.json"
+    ],
+    "group": "roblox-settings",
+    "strength": "context",
+    "example": "ClientApp~Settings.json",
+    "severity": "none",
+    "why": "It only tells us it changes Roblox settings.",
+    "stronger": "Nothing. This is never a sign of malware.",
+    "weaker": "Roblox launchers and FPS unlockers do exactly this."
+  },
+  {
+    "id": "HIDE-01",
+    "category": "SCRAMBLED",
+    "name": "has its code scrambled so nobody can read it",
+    "pattern": "(ConfusedByAttribute|ConfuserEx|Themida|VMProtect (begin|end)|\\.vmp0)",
+    "words": [
+      "confusedbyattribute",
+      "confuserex",
+      "themida",
+      "vmprotect",
+      ".vmp0"
+    ],
+    "group": "scrambled",
+    "strength": "weak",
+    "example": "Confuser~Ex",
+    "severity": "low",
+    "why": "We can not read all of it, so something could be hidden.",
+    "stronger": "Harmful behavior seen while it runs, or many trusted scanners agreeing.",
+    "weaker": "Paid software and cheats scramble their code so it is not copied."
+  },
+  {
+    "id": "LOAD-01",
+    "category": "LOADER",
+    "name": "downloads more files when it runs",
+    "pattern": "(URLDownloadToFile|DownloadFile(Async|TaskAsync)?\\b|DownloadString\\b|raw\\.githubusercontent\\.com/|cdn\\.discordapp\\.com/attachments/)",
+    "words": [
+      "urldownloadtofile",
+      "downloadfile",
+      "downloadstring",
+      "raw.githubusercontent.com/",
+      "cdn.discordapp.com/attachments/"
+    ],
+    "group": "downloader",
+    "strength": "weak",
+    "example": "URLDownloadTo~File",
+    "severity": "low",
+    "why": "What it downloads could be harmful.",
+    "stronger": "The downloaded file has harmful signs. Check it too.",
+    "weaker": "Launchers and updaters all download files."
+  },
+  {
+    "id": "INST-01",
+    "category": "INSTALLER",
+    "name": "is an installer",
+    "pattern": "(NullsoftInst|Nullsoft\\.NSIS|Inno Setup Setup Data)",
+    "words": [
+      "nullsoftinst",
+      "nullsoft.nsis",
+      "inno setup setup data"
+    ],
+    "group": "installer",
+    "strength": "context",
+    "example": "Nullsoft.~NSIS",
+    "severity": "none",
+    "why": "It only tells us it is an installer.",
+    "stronger": "Nothing. Check the files it installs.",
+    "weaker": "Most Windows software comes in an installer."
+  }
+]

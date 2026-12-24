@@ -1,0 +1,153 @@
+{
+  "note": "Made by tests/run-tests.ps1 -Corpus -Approve. build.ps1 leaves out any rule that is not in here with this exact hash.",
+  "date": "2026-12-24",
+  "engine": "229658e8a45d7127439fe5dba9a77faa331dc88ad917772ae758308fb02e9ad6",
+  "apps": 203,
+  "files": 11011,
+  "clean": 10849,
+  "unknown": 124,
+  "suspicious": 4,
+  "malicious": 0,
+  "rules": {
+    "NAME-01": {
+      "hash": "e972b92bbda52be9f6d8f8ef8b5b96361a7d7dab191d0c6e8663687d17fe8883",
+      "corpusHits": 0
+    },
+    "CODE-01": {
+      "hash": "0101f34981ac8586a407b49eafc069674d1420ce3be62935efd96effbb67bcd9",
+      "corpusHits": 2
+    },
+    "RAT-01": {
+      "hash": "9b510e42f93c7234f483f9cdae6969c2eb3c0fb9a1e890d007d87ead18a1ce5b",
+      "corpusHits": 7
+    },
+    "RAT-02": {
+      "hash": "1dce509cb4e2b5fb4c46a7b7f502242f57c1b9b1cc2aa5f497277e16fb8fe4ef",
+      "corpusHits": 12
+    },
+    "RAT-03": {
+      "hash": "424f072d849d1eb7caf4d70cc5a4c4935fd54e06ecb1d98c83531a79d9b52606",
+      "corpusHits": 8
+    },
+    "RAT-04": {
+      "hash": "bf2f5b73bd12032e50681e00647f87b3b6dd337a3486bb1aa180c772289ee40e",
+      "corpusHits": 1
+    },
+    "KEY-01": {
+      "hash": "a445c2d6c4fd725c5ec4123e6de1f76c99467c0ceb99a679a4a688f168ebc4f1",
+      "corpusHits": 69
+    },
+    "KEY-02": {
+      "hash": "d3c3360a913893c54169e61059ad68417c7190489ad46c46cbd529f04f127df0",
+      "corpusHits": 70
+    },
+    "LOG-01": {
+      "hash": "a25d8774885917259f765208d88f9753ebf00fbfe5cc9e195d36510091b3d949",
+      "corpusHits": 2
+    },
+    "LOG-02": {
+      "hash": "5b49546ab67ee06043688592b951f46fcead330719fc477b2d92775241f89fbb",
+      "corpusHits": 6
+    },
+    "SEND-01": {
+      "hash": "41db3afcbde6d748fe3d54b3f2215ec9cd217f8337bb2b2dd78d0bd9d1fc40c4",
+      "corpusHits": 3
+    },
+    "SEND-02": {
+      "hash": "6f49ad5237a073f2b6cdc68f7387314134be957028a9fe45b0200f41757c0c39",
+      "corpusHits": 0
+    },
+    "CTX-01": {
+      "hash": "ca6760af79de3d9d5e3615af2a2664cbdc3a7396667c488ea714672e63623109",
+      "corpusHits": 9
+    },
+    "SEND-03": {
+      "hash": "07a3f3f2842a649fb3fdfe207fcc805877d0984bb2ab5bcfa30b95510c53c700",
+      "corpusHits": 4
+    },
+    "SEND-04": {
+      "hash": "3c4f1060657965b8778a06a7f8902f5a79fef7b444b01ddce93696ea9e956124",
+      "corpusHits": 2
+    },
+    "STEAL-01": {
+      "hash": "810f2661cfdef8b3840a82b6fc93e38681efe3b3de9918e4f280f008f15f80d8",
+      "corpusHits": 2
+    },
+    "STEAL-02": {
+      "hash": "34408dd0e3b05f853999d3e6a6f2aef9dcaf5cac300dbfb38c6d293376067b65",
+      "corpusHits": 4
+    },
+    "STEAL-03": {
+      "hash": "e53119cf9c0de5c19fccc55c1387c3a5d920fe91a59228b397a8a1bd96e1322f",
+      "corpusHits": 9
+    },
+    "STEAL-04": {
+      "hash": "78c73f3e9f5dbcee81f5a635f931e9abb26d977c7a033e239936fac38abf5e48",
+      "corpusHits": 0
+    },
+    "STEAL-05": {
+      "hash": "afe1abae8f16311f9f6928c07b4c17d24bfd06dd857d685a923ffd9e3b03b094",
+      "corpusHits": 62
+    },
+    "STEAL-06": {
+      "hash": "0c671e07cb86381990d62448c0c3219ad6c712867fdaae88720e970fd7445bed",
+      "corpusHits": 1
+    },
+    "MINE-01": {
+      "hash": "5e535d554d48a5abe8ee83126ebd2c9f43dd6800eb3253d35df9ad2af8a33740",
+      "corpusHits": 1
+    },
+    "MINE-02": {
+      "hash": "bd735f2465fba7480e3d7a081112b7deb914f4f50ec8f2eccfb08d3ec22fc45b",
+      "corpusHits": 1
+    },
+    "MINE-03": {
+      "hash": "28e2fa722d38bae26a873a8e17134ac8fe739e037aed76b1f9321ca42fbb3605",
+      "corpusHits": 7
+    },
+    "LOCK-01": {
+      "hash": "d915c3951b5e94778b929894a6161cf95baa1132e4a3e9e97c8d73681648c3c0",
+      "corpusHits": 1
+    },
+    "LOCK-02": {
+      "hash": "97172bc88af6e71e3c10eb0055f5eb868f8b0c3d06147c4e0e2fbf0a65d4deaf",
+      "corpusHits": 0
+    },
+    "LOCK-03": {
+      "hash": "7a1ed53030360c15cd70807ead12903b6e54b90dad689077048866913474acc1",
+      "corpusHits": 103
+    },
+    "EVADE-01": {
+      "hash": "dab2292947b641c9d6c27ac90281b07f37c346055826d3a0a6e27b2ee91d09cd",
+      "corpusHits": 1
+    },
+    "EVADE-02": {
+      "hash": "69a5c02a3de2975d21c2faab42b74ab080a369c756995dece2b85008e771aa61",
+      "corpusHits": 0
+    },
+    "START-01": {
+      "hash": "1c5ea7b38cfe7a16fc7d85daa2a8c3cb70b6b78d31718ce397ca574d63e92ad3",
+      "corpusHits": 24
+    },
+    "MOD-01": {
+      "hash": "9b4982b7ac904237b445c31db046d44cc8fa2c30b87f3b6075c71b54957f8446",
+      "corpusHits": 106
+    },
+    "MOD-02": {
+      "hash": "135f909b5c0ad95b40fa08c95e15bb6cd4728aebde942be9bf5a775d5c473964",
+      "corpusHits": 6
+    },
+    "HIDE-01": {
+      "hash": "6a393b24fa7659d1d4a031286a00ddc98290d7dc82ad2c34cad255784e0a2fb0",
+      "corpusHits": 7
+    },
+    "LOAD-01": {
+      "hash": "0c92a58d711fd531a8d9b3fcf92d6ae9ce15fc34418335b7e2d8018e8a64b298",
+      "corpusHits": 80
+    },
+    "INST-01": {
+      "hash": "ff294575c3f98debe8e5e2fa623e27926a617f9cc2606b904fd0269cb0b87df3",
+      "corpusHits": 30
+    }
+  }
+}

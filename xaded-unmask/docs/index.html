@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xaded Unmask</title>
+<meta name="claude:search" content="Website for Xaded Unmask, a free Windows app that looks inside cheats, executors, mods and cracked programs and says if they are really malware or a false positive. Visitors unmask three flagged files in a lineup, build a file and watch the verdict change, search the real apps it was tested on, check their own copy and download it. Also known as a false positive checker, malware scanner landing page or product site.">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+:root{color-scheme:light dark;--field:light-dark(#4326cf,#2b1880);--deep:light-dark(#2f1a9e,#1d0f5c);--pink:#ff5fa8;--bg:light-dark(#fff,#120c26);--ink:light-dark(#1d1440,#f1edff);--soft:light-dark(#5a5280,#b8aedd);--line:light-dark(#ddd6f5,#33275c);--tint:light-dark(#f1edff,#1d1440);--link:light-dark(#4326cf,#b9a5ff);--dot:light-dark(#8f7be6,#6a52c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,button,.btn,summary,dt,.f b{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.04;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+h3{font-size:21px;line-height:1.25;margin:0 0 6px}p{margin:0;max-width:62ch}a{color:var(--link)}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(16px,5vw,56px)}.band{padding-block:clamp(48px,6.5vw,92px)}
+.field{background:var(--field);color:#fff}.field a:not(.btn){color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:center;padding-block:18px}nav a{text-decoration:none;padding-block:10px}nav a:hover{text-decoration:underline}
+.brand{font-size:21px;margin-right:auto;display:flex;align-items:center;gap:12px}.brand svg{width:44px;height:23px}
+button,.btn{font-size:18px;min-height:50px;padding:10px 26px;border:0;border-radius:25px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:#fff;color:#2a1580}.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff8c}
+button:hover,.btn:hover{filter:brightness(.94)}:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.lead{font-size:19px}.top{padding-block:clamp(10px,2vw,26px) clamp(22px,2.6vw,34px)}
+
+/* lineup */
+.line{position:relative;background:var(--deep);overflow:hidden}
+.line::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#ffffff24 0 2px,transparent 2px 62px)}
+.line .wrap{position:relative;padding-block:46px 0}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.8vw,36px);align-items:end}
+.f{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;min-height:404px;padding:24px 22px 26px;border-radius:0;text-align:left;font:500 16px/1.45 Nunito,sans-serif;background:#fff;color:#1d1440;clip-path:polygon(0 0,calc(100% - 42px) 0,100% 42px,100% 100%,0 100%)}
+.f:nth-child(2){min-height:440px}.f:hover{filter:none}.f:focus-visible{outline-offset:-7px}
+.f::after{content:"";position:absolute;top:0;right:0;width:42px;height:42px;background:#c9bdf5;clip-path:polygon(0 0,100% 100%,0 100%)}
+.f b{font-size:20px;line-height:1.2;padding-right:30px;min-height:2.4em;display:flex;align-items:flex-end}.f small{font-size:14px;line-height:1.35;color:#5a5280;margin-top:5px}
+.body{position:relative;flex:1;margin-top:18px}
+.bars{position:absolute;inset:0;display:flex;flex-direction:column;gap:13px;transition:opacity .25s}.bars i{height:13px;background:#e4def8;flex:none}
+.mask{position:absolute;left:0;right:0;top:22px;width:min(100%,270px);margin:auto;transition:transform .6s cubic-bezier(.5,-.3,.4,1),opacity .4s .15s;pointer-events:none}.mask svg{display:block;width:100%;height:auto;overflow:visible}
+.pull{position:absolute;left:0;right:0;bottom:0;text-align:center;font:600 17px Fredoka,sans-serif;color:#4326cf;background:#fff;padding-top:8px;transition:opacity .2s}
+.in{visibility:hidden;opacity:0;transition:opacity .35s .3s;display:block;position:relative}.say{display:block;font:600 27px/1.1 Fredoka,sans-serif;margin-bottom:5px}
+.in ul{list-style:none;margin:14px 0 0;padding:0}.in li{padding:7px 0;border-top:1px solid #ddd6f5}
+.f[aria-expanded=true]{cursor:default}.f[aria-expanded=true] .mask{transform:translate(14%,-200%) rotate(26deg);opacity:0}.f[aria-expanded=true] :is(.pull,.bars){opacity:0}.f[aria-expanded=true] .in{visibility:visible;opacity:1}
+.s0 .say{color:#08704a}.s1 .say{color:#514a78}.s3 .say{color:#b3173a}
+.under{padding-block:22px clamp(40px,5vw,68px);display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}.under p{flex:1 1 320px}.under .acts{margin:0}
+
+/* build a file */
+#try{--v:#08704a;background:var(--v);color:#fff;transition:background-color .35s}#try[data-v="1"]{--v:#514a78}#try[data-v="2"]{--v:#8f5200}#try[data-v="3"]{--v:#ab1537}
+.lab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:28px;align-items:start}
+.sw{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:7px 0;border-radius:0;background:none;color:inherit;font:500 17px/1.3 Nunito,sans-serif;text-align:left;justify-content:flex-start;border-top:1px solid #ffffff3d}.sw:hover{filter:none;background:#ffffff14}
+.sw i{flex:none;width:46px;height:26px;border-radius:13px;background:#0000004d;position:relative;transition:background-color .2s}.sw i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked=true] i{background:#fff}.sw[aria-checked=true] i::after{transform:translateX(20px);background:var(--v)}.sw em{margin-left:auto;font-style:normal;font-size:14px;opacity:.85;text-align:right}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pre button{font-size:16px;min-height:44px;padding:6px 18px;background:#ffffff26;color:#fff}
+.verdict{font:600 clamp(46px,7.5vw,84px)/1 Fredoka,sans-serif;margin:0 0 10px}.what{font:600 21px/1.25 Fredoka,sans-serif;min-height:1.3em}.because{margin-top:10px;min-height:4.7em}
+.gauge{display:grid;grid-template-columns:7em minmax(0,1fr) 5.2em;gap:14px;align-items:center;padding-block:8px}.gauge span:last-child{text-align:right}.gauge div{height:12px;border-radius:6px;background:#00000040;overflow:hidden}.gauge div i{display:block;height:100%;width:0;background:#fff;border-radius:6px;transition:width .35s}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:40px}.four div{padding-top:14px;border-top:4px solid #ffffff4d;font-size:16px;line-height:1.45;opacity:.82}.four .on{border-color:#fff;opacity:1}
+
+/* tests */
+.find{position:relative;max-width:420px;margin-top:24px}.find input{width:100%;min-height:50px;padding:10px 20px;border-radius:25px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 17px Nunito,sans-serif}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;min-height:44px}.small{font-size:16px;min-height:44px;padding:6px 18px;background:var(--tint);color:var(--link)}
+.map{position:relative;margin-block:16px 14px}canvas{display:block;width:100%;cursor:crosshair}.info{min-height:3.2em}.info b{font-family:Fredoka,sans-serif;font-weight:600}
+.keys{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 20px;padding:0;list-style:none}.keys i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.tint{background:var(--tint)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:26px;align-items:start}.two figure{margin:0}.two img{display:block;width:100%;height:auto;border-radius:14px}figcaption{margin-top:12px;color:var(--soft)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px clamp(28px,5vw,72px)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{font-size:19px;line-height:1.3;padding:16px 34px 16px 0;cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:6px;top:13px;font-size:24px;color:var(--link)}details[open] summary::after{content:"\2212"}details p{padding-bottom:18px}
+.get{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}.note{font-size:16px;opacity:.92;margin-top:16px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:224px;padding:24px;text-align:center;border:2px dashed #ffffff80;border-radius:28px;transition:background-color .3s}.drop.over{background:#ffffff1f}.drop[data-s=yes]{background:#08704a;border-style:solid}.drop[data-s=no]{background:#ab1537;border-style:solid}.drop b{font:600 24px/1.15 Fredoka,sans-serif}
+dl{margin:26px 0 0}dl div{display:grid;grid-template-columns:40px 8.5em minmax(0,1fr) auto;gap:14px;align-items:center;padding-block:12px;border-top:1px solid var(--line)}dl img{width:36px;height:36px;display:block}dd{margin:0}code{font:600 15px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+footer{background:#1a1038;color:#fff;padding-block:34px}footer p{max-width:none}footer a{color:#fff}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:860px){.lab,.side,.get{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+@media(max-width:640px){.files,.two{grid-template-columns:minmax(0,1fr)}.files{gap:18px}.f,.f:nth-child(2){min-height:350px}.f b{min-height:0}.line .wrap{padding-block:26px}nav{gap:0 18px}nav .brand{flex-basis:100%}.acts>*,.under .acts{flex:1 1 100%}dl div{grid-template-columns:36px minmax(0,1fr) auto}dl dd{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="field">
+<div class="wrap">
+<nav><a class="brand" href="#top"><svg viewBox="4 10 152 72" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M6 36C6 10 46 2 80 20C114 2 154 10 154 36C154 72 124 84 102 74C90 68 87 57 80 57C73 57 70 68 58 74C36 84 6 72 6 36ZM28 42C38 28 56 30 66 46C54 56 38 55 28 42ZM132 42C122 28 104 30 94 46C106 56 122 55 132 42Z"/></svg>Xaded Unmask</a><a href="#try">Try it</a><a href="#tested">Test results</a><a href="#questions">Questions</a><a href="check.html">Check your copy</a></nav>
+<div class="top" id="top">
+<h1>Your antivirus flagged all three. Which one is the thief?</h1>
+<p class="lead">Antivirus apps flag almost every cheat, executor and mod. Xaded Unmask looks inside and tells you what the file can really do. Pick your suspect.</p>
+</div>
+</div>
+<div class="line"><div class="wrap"><div class="files" id="files"></div></div></div>
+<div class="wrap under"><p id="after" role="status">These are examples, not results for real downloads.</p><div class="acts"><button class="ghost" id="again" hidden>Put the masks back</button><a class="btn main" href="#download">Get Xaded Unmask</a></div></div>
+</header>
+
+<section class="band" id="try" data-v="0"><div class="wrap">
+<h2>Build a file. See what we would say.</h2>
+<p>Switch things on and off. Every answer here comes from the app's real scanner, for every possible mix.</p>
+<div class="lab">
+<div><div id="signs"></div><div class="pre" id="presets"></div></div>
+<div aria-live="polite"><p class="verdict" id="verdict">Clean</p><p class="what" id="what"></p><p class="because" id="because"></p>
+<div class="gauge" style="margin-top:20px"><span>How bad</span><div><i id="g1"></i></div><span id="t1"></span></div>
+<div class="gauge"><span>How sure</span><div><i id="g2"></i></div><span id="t2"></span></div>
+<p class="note">Those are two different things. Something can look very bad and still not be proven.</p></div>
+</div>
+<div class="four" id="four"></div>
+</div></section>
+
+<section class="band" id="tested"><div class="wrap">
+<h2 id="nohit"></h2>
+<p id="tline"></p>
+<div class="find"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search an app, like Bloxstrap" aria-label="Search the tested apps"></div>
+<div class="picks" id="picks"></div>
+<div class="map"><canvas id="dots" height="300" role="img" aria-label="One dot for every file that was tested, grouped by app"></canvas></div>
+<p class="info" id="info" role="status"></p>
+<ul class="keys" id="keys"></ul>
+<p id="honest"></p>
+<p style="margin-top:14px"><a href="test-report.html">Read the full test report</a><span id="repo" hidden>, or <a id="repolink">run the tests yourself</a></span></p>
+</div></section>
+
+<section class="band tint"><div class="wrap">
+<h2>Every result says why</h2>
+<p>You see what was found, the exact text, how sure we are, and what would change our mind.</p>
+<div class="two">
+<figure><img src="img/result_clean.png" width="480" height="430" alt="Result for an executor: clean, likely safe to use. No harmful signs. It reads or changes another program's memory, which is normal for cheats." loading="lazy"><figcaption>Test file that only changes game memory</figcaption></figure>
+<figure><img src="img/result_bad.png" width="480" height="620" alt="Result for a password stealer: malicious, very likely malware. Lists the Roblox login cookie, saved passwords and a Discord webhook, with risk critical and confidence high." loading="lazy"><figcaption>Test file with password stealer code</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" id="questions"><div class="wrap side">
+<div><h2>Fair questions</h2><p>You are about to run a program from someone you don't know. Ask.</p></div>
+<div>
+<details open><summary>Does it send my files anywhere?</summary><p>No. Everything is read on your PC. The app asks this website if there is a newer version, and you can turn that off. If you press Send on a report, you see the whole text first, and the file itself is never in it. Looking up a fingerprint online is off until you allow it, and there is an offline switch that stops everything.</p></details>
+<details><summary>Can it delete my stuff?</summary><p>It never deletes or locks away a file by itself. You press the button, and you can put a file back later. Before it goes back, the app checks that it is still exactly the same file. Windows files can't be moved at all.</p></details>
+<details><summary>Do you just call every cheat safe?</summary><p>No. A cheat with a stealer in it is malicious, like anything else. No kind of software is trusted as a whole, and a famous name or a signature doesn't earn a pass.</p></details>
+<details><summary>Can it be wrong?</summary><p>Yes, both ways. Some files hide their code, and then the honest answer is Unknown. Press "Did we get this wrong?" on any result to tell us. It has not been measured against a real malware collection, so we don't give you a detection rate.</p></details>
+<details><summary>Does it replace my antivirus?</summary><p>No. Keep Windows Security on. This gives you a second look and a reason. It can't stop malware that is already running.</p></details>
+<details><summary>Why does Windows warn me about it?</summary><p>It has no paid certificate, so Windows says the publisher is unknown. Check your copy first. If it's the real one, choose More info, then Run anyway.</p></details>
+</div>
+</div></section>
+
+<section class="band field" id="download"><div class="wrap get">
+<div><h2>Get Xaded Unmask <span id="ver"></span></h2><p>Free, for Windows 10 and 11. One file, nothing to install.</p>
+<div class="acts"><a class="btn main" id="get" href="XadedUnmask.exe" download>Download for Windows</a><a class="btn ghost" id="server" hidden>Join the Discord</a></div>
+<p id="ask" role="status" style="margin-top:18px;font-weight:700" hidden></p><p class="note" id="facts"></p>
+<p class="note">The real app never asks for a password or for money to show your results.</p></div>
+<div class="drop" id="drop" data-s=""><b id="dt">Already have a copy?</b><span id="dd">Drop XadedUnmask.exe here to see if it's the real one. It stays on your PC.</span><button class="main" id="pick">Choose the file</button><input type="file" id="file" hidden></div>
+</div></section>
+
+<section class="band" id="support"><div class="wrap">
+<h2>Support it</h2>
+<p>Every check is free and stays free. If it saved your account, you can send a tip. Crypto can't be sent back, so check the network and the address first.</p>
+<dl id="coins"></dl>
+</div></section>
+
+<footer><div class="wrap"><p>Made by xadedd. Discord: xaded59</p><p><a href="check.html">Check your copy</a></p></div></footer>
+
+<script>
+/* The official release and the last test run. build.ps1 fills in these lines every time the app is built. */
+const RELEASE = { version: '1.4.2', date: '2026-12-24', size: 8306688, sha: '5769514ee3d2f54e5ddfb86d8ad0b6f79b1c1055076cb2405ecc4357a81cf603' };
+const TESTED = { apps: 203, files: 11011, clean: 10849, unknown: 124, suspicious: 4, malicious: 0 };
+const DEMO = { names: ["","Possible keylogger","Possible password stealer","Keylogger + Possible password stealer","Keylogger","Password stealer","Keylogger + Password stealer","Possible Roblox cookie logger","Keylogger + Possible Roblox cookie logger","Possible miner, or mining software","Possible keylogger + Possible miner, or mining software","Crypto miner + Possible password stealer","Keylogger + Crypto miner + Possible password stealer","Crypto miner","Keylogger + Crypto miner","Keylogger + Possible miner, or mining software","Password stealer + Crypto miner","Keylogger + Password stealer + Crypto miner","Crypto miner + Possible Roblox cookie logger","Keylogger + Crypto miner + Possible Roblox cookie logger","Disables antivirus","Keylogger + Disables antivirus","Possible password stealer + Disables antivirus","Keylogger + Possible password stealer + Disables antivirus","Password stealer + Disables antivirus","Keylogger + Password stealer + Disables antivirus","Possible Roblox cookie logger + Disables antivirus","Keylogger + Possible Roblox cookie logger + Disables antivirus","Possible miner, or mining software + Disables antivirus","Keylogger + Possible miner, or mining software + Disables antivirus","Crypto miner + Possible password stealer + Disables antivirus","Keylogger + Crypto miner + Possible password stealer + Disables antivirus","Crypto miner + Disables antivirus","Keylogger + Crypto miner + Disables antivirus","Password stealer + Crypto miner + Disables antivirus","Keylogger + Password stealer + Crypto miner + Disables antivirus","Crypto miner + Possible Roblox cookie logger + Disables antivirus","Keylogger + Crypto miner + Possible Roblox cookie logger + Disables antivirus"], codes: '000020000210000100002014120141201412014120240202402024020240303423034230342303420000200002100001000030442304423044230442202412024120241202413034230342303423034200002000021000010000304423044230442304423054230542305423054230642306423064230642207312073120731207313084230842308423084230542305423054230542306423064230642306422092020920209202092020a4120a4120a4120a4130b4230b4230b4230b4230c4230c4230c4230c4230d3230d3230d3230d3230e4230e4230e4230e4230b4230b4230b4230b4230c4230c4230c4230c422092120921209212092130f4230f4230f4230f4231042310423104231042311423114231142311423123231232312323123231342313423134231342310423104231042310423114231142311423114221430214302143021430315423154231542315422164121641216412164131742317423174231742214312143121431214313154231542315423154231842318423184231842319423194231942319422143121431214312143131542315423154231542318423184231842318423194231942319423194221a3121a3121a3121a3131b4231b4231b4231b42318423184231842318423194231942319423194221c3121c3121c3121c3131d4231d4231d4231d4231e4231e4231e4231e4231f4231f4231f4231f42320323203232032320323214232142321423214232242322423224232242323423234232342323423203232032320323203232142321423214232142322423224232242322423234232342323423234232432324323243232432325423254232542325423224232242322423224232342323423234232342' };
+const APPS = [["7-Zip","opensource","g:ip7z/7zip",8,0,0,0,0],["7zip","opensource","g:ip7z/7zip",8,0,0,0,0],["7zip-bin","dev","n:7zip-bin",4,0,0,0,0],["@esbuild/win32-x64","dev","n:@esbuild/win32-x64",1,0,0,0,0],["@ghostery/adblocker","dev","n:@ghostery/adblocker",86,3,0,0,0],["@nut-tree-fork/libnut-win32","input","n:@nut-tree-fork/libnut-win32",9,0,0,0,0],["@rollup/rollup-win32-x64-msvc","dev","n:@rollup/rollup-win32-x64-msvc",0,0,0,0,0],["@sentry/cli-win32-x64","dev","n:@sentry/cli-win32-x64",1,0,0,0,0],["@serialport/bindings-cpp","dev","n:@serialport/bindings-cpp",12,0,0,0,0],["@swc/core-win32-x64-msvc","dev","n:@swc/core-win32-x64-msvc",0,0,0,0,0],["@vscode/windows-process-tree","dev","n:@vscode/windows-process-tree",2,0,0,0,0],["active-win","dev","n:active-win",5,0,0,0,0],["ahk2exe","input","g:AutoHotkey/Ahk2Exe",0,1,0,0,0],["AntiMicroX","input","g:AntiMicroX/antimicrox",18,1,0,0,0],["app-builder-bin","dev","n:app-builder-bin",4,0,0,0,0],["AutoHotkey","input","g:AutoHotkey/AutoHotkey",4,0,0,0,0],["autohotkey1","input","g:AutoHotkey/AutoHotkey",0,4,0,0,0],["autohotkey2","input","g:AutoHotkey/AutoHotkey",3,0,0,0,0],["bat","dev","g:sharkdp/bat",2,0,0,0,0],["bepinex","mods","g:BepInEx/BepInEx",13,0,0,0,0],["better-sqlite3","dev","n:better-sqlite3",24,0,0,0,0],["bloxstrap","roblox","g:bloxstraplabs/bloxstrap",0,1,0,0,0],["bloxstrap-2.8","roblox","g:bloxstraplabs/bloxstrap",0,1,0,0,0],["browser-cookie3","dev","p:browser-cookie3",2,0,0,0,0],["btop4win","performance","g:aristocratos/btop4win",1,0,0,0,0],["CapFrameX Capture and Analysis Tool","performance","g:CXWorld/CapFrameX",1,0,0,0,0],["capstone","dev","p:capstone",38,0,0,0,0],["Captura","recording","g:MathewSachin/Captura",0,1,0,0,0],["chrome-launcher","dev","n:chrome-launcher",8,0,0,0,0],["cryptography","dev","p:cryptography",78,0,0,0,0],["Deno","dev","g:denoland/deno",1,0,0,0,0],["Dependencies","debug","g:himeshsameera/Dependencies",12,0,0,0,0],["Deskflow","input","g:deskflow/deskflow",22,0,0,0,0],["Detect It Easy","debug","g:horsicq/DIE-engine",32,3,0,0,0],["discord-py","dev","p:discord-py",147,0,0,0,0],["discord.js","dev","n:discord.js",390,0,0,0,0],["Ditto","opensource","g:sabrogden/Ditto",0,1,0,0,0],["dnSpy","debug","g:dnSpyEx/dnSpy",787,5,0,0,0],["dnspyex","debug","g:dnSpyEx/dnSpy",777,5,0,0,0],["dnspyex-fw","debug","g:dnSpyEx/dnSpy",422,2,0,0,0],["duplicati","opensource","g:duplicati/duplicati",697,13,0,0,0],["dxcam","recording","p:dxcam",25,0,0,0,2],["electron-squirrel-startup","dev","n:electron-squirrel-startup",2,0,0,0,0],["electron-winstaller","dev","n:electron-winstaller",23,5,0,0,0],["extremeinjector","debug","g:master131/ExtremeInjector",0,0,0,0,0],["FanControl","performance","g:Rem0o/FanControl.Releases",84,3,0,0,0],["fd","dev","g:sharkdp/fd",2,0,0,0,0],["ffi-napi","dev","n:ffi-napi",29,0,0,0,0],["FFmpeg (Essentials Build)","recording","g:GyanD/codexffmpeg",3,0,0,0,0],["fishstrap","roblox","g:fishstrap/fishstrap",0,1,0,0,0],["flameshot","graphics","g:flameshot-org/flameshot",32,0,0,0,0],["frida","debug","p:frida",2,0,0,0,0],["fzf","dev","g:junegunn/fzf",1,0,0,0,0],["gh-cli","dev","g:cli/cli",0,1,0,0,0],["GOGDL","launcher","g:Heroic-Games-Launcher/heroic-gogdl",1,0,0,0,0],["hashcat","other","g:hashcat/hashcat",487,0,0,0,0],["Heroic","launcher","g:Heroic-Games-Launcher/HeroicGamesLauncher",3,1,0,0,0],["hidhide","input","g:nefarius/HidHide",1,0,0,0,0],["hwmonitor","performance","g:LibreHardwareMonitor/LibreHardwareMonitor",20,0,0,0,0],["ILSpy","debug","g:icsharpcode/ILSpy",91,4,0,0,0],["ImageMagick Q16","graphics","g:ImageMagick/ImageMagick",0,1,0,0,0],["imhex","debug","g:WerWolv/ImHex",58,1,0,0,0],["impacket","other","p:impacket",237,0,1,0,1],["innosetup","dev","g:jrsoftware/issrc",0,1,0,0,0],["interception-python","dev","p:interception-python",11,0,0,0,0],["iohook","input","n:iohook",4,0,0,0,0],["jq","dev","g:jqlang/jq",1,0,0,0,0],["Kanata GUI","input","g:jtroo/kanata",9,0,0,0,0],["KeePassXC","opensource","g:keepassxreboot/keepassxc",37,0,0,0,0],["keepassxc","opensource","g:keepassxreboot/keepassxc",47,0,0,0,0],["keyboard","input","p:keyboard",16,0,0,0,0],["keymapper","input","g:houmain/keymapper",4,0,0,0,0],["keyring","dev","p:keyring",26,0,0,0,2],["keytar","dev","n:keytar",1,0,0,0,0],["Keyviz","overlay","g:mulaRahul/keyviz",1,0,0,0,0],["koffi","dev","n:koffi",6,0,0,0,0],["kopia","opensource","g:kopia/kopia",0,1,0,0,0],["KopiaUI","opensource","g:kopia/kopia",7,2,0,0,0],["legendary","launcher","g:legendary-gl/legendary",0,1,0,0,0],["legendary","launcher","g:derrod/legendary",1,0,0,0,0],["LibreHardwareMonitor","performance","g:LibreHardwareMonitor/LibreHardwareMonitor",39,0,0,0,0],["lief","dev","p:lief",1,0,0,0,0],["melonloader","mods","g:LavaGang/MelonLoader",133,4,0,0,0],["melonloader-installer","mods","g:LavaGang/MelonLoader.Installer",1,0,0,0,0],["memoryjs","debug","n:memoryjs",17,0,0,0,0],["mingit","dev","g:git-for-windows/git",184,0,0,0,0],["MinGit","dev","g:git-for-windows/git",142,0,0,0,0],["mod-organizer","mods","g:ModOrganizer2/modorganizer",0,1,0,0,0],["moonlight","remote","g:moonlight-stream/moonlight-qt",66,0,0,0,0],["Moonlight Game Streaming Client","remote","g:moonlight-stream/moonlight-qt",1,0,0,0,0],["mouse","input","p:mouse",8,0,0,0,0],["MouseJiggler","input","g:arkane-systems/mousejiggler",1,0,0,0,0],["mremoteng","remote","g:mRemoteNG/mRemoteNG",58,2,0,0,0],["mRemoteNG","remote","g:mRemoteNG/mRemoteNG",1,0,0,0,0],["mss","recording","p:mss",19,0,0,0,0],["NAPS2","opensource","g:cyanfish/naps2",0,1,0,0,0],["Neovim","dev","g:neovim/neovim",16,0,0,0,0],["ngrok","remote","n:ngrok",10,0,0,0,0],["ngrok-frp","remote","g:fatedier/frp",2,0,0,0,0],["nircmd","dev","n:nircmd",2,1,0,0,0],["node-global-key-listener","input","n:node-global-key-listener",25,0,0,0,0],["node-hide-console-window","dev","n:node-hide-console-window",1,0,0,0,0],["node-notifier","dev","n:node-notifier",15,0,0,0,0],["node-powershell","dev","n:node-powershell",2,0,0,0,0],["node-pty","dev","n:node-pty",48,0,0,0,0],["node-windows","dev","n:node-windows",12,0,0,0,0],["Notepad++","opensource","g:notepad-plus-plus/notepad-plus-plus",5,1,0,0,0],["notepadpp","opensource","g:notepad-plus-plus/notepad-plus-plus",6,1,0,0,0],["nssm-winsw","dev","g:winsw/winsw",0,1,0,0,0],["nuitka","dev","p:nuitka",1640,1,0,0,2],["NVIDIA Profile Inspector","graphics","g:Orbmu2k/nvidiaProfileInspector",0,1,0,0,0],["OBS Studio","recording","g:obsproject/obs-studio",96,2,0,0,0],["OpenRGB","graphics","g:CalcProgrammer1/OpenRGB",1,0,0,0,0],["OpenSSH Preview","remote","g:PowerShell/Win32-OpenSSH",18,0,0,0,0],["optimizer","other","g:hellzerg/optimizer",0,0,1,0,0],["Overlayed","overlay","g:overlayeddev/overlayed",1,0,0,0,0],["pefile","dev","p:pefile",6,0,0,0,0],["Playnite","launcher","g:JosefNemec/Playnite",0,1,0,0,0],["PolyMC","launcher","g:PolyMC/PolyMC",59,2,0,0,0],["presentmon","performance","g:GameTechDev/PresentMon",1,0,0,0,0],["PresentMon Console","performance","g:GameTechDev/PresentMon",1,0,0,0,0],["prism","launcher","g:PrismLauncher/PrismLauncher",27,0,0,0,0],["Prism Launcher","launcher","g:PrismLauncher/PrismLauncher",32,1,0,0,0],["ps-list","dev","n:ps-list",3,0,0,0,0],["psutil","dev","p:psutil",10,0,0,0,0],["puppeteer-core","dev","n:puppeteer-core",192,0,0,0,0],["pyarmor","dev","p:pyarmor",87,3,0,0,2],["pyautogui","dev","p:pyautogui",10,0,0,0,1],["pydirectinput","dev","p:pydirectinput",1,0,0,0,0],["pydivert","dev","p:pydivert",30,0,0,0,0],["pyinstaller","dev","p:pyinstaller",562,0,0,0,0],["pymem","debug","p:pymem",13,0,0,0,0],["pynput","input","p:pynput",23,0,0,0,0],["pyrobloxbot","dev","p:pyrobloxbot",21,0,0,0,0],["python-telegram-bot","dev","p:python-telegram-bot",225,0,0,0,8],["pywebview","dev","p:pywebview",58,0,0,0,1],["pywin32","dev","p:pywin32",457,0,0,0,9],["QMK Toolbox","input","g:qmk/qmk_toolbox",0,1,0,0,0],["r2modman","mods","g:ebkr/r2modmanPlus",7,2,0,0,0],["r2modman","mods","g:ebkr/r2modmanPlus",3,1,0,0,0],["rbxfpsunlocker","roblox","g:axstin/rbxfpsunlocker",1,0,0,0,0],["rcedit","dev","n:rcedit",3,0,0,0,0],["rclone","opensource","g:rclone/rclone",0,1,0,0,0],["Rclone","opensource","g:rclone/rclone",0,1,0,0,0],["ref-napi","dev","n:ref-napi",21,0,0,0,0],["regedit","dev","n:regedit",21,0,0,0,0],["reloaded2","mods","g:Reloaded-Project/Reloaded-II",1,0,0,0,0],["restic","opensource","g:restic/restic",0,1,0,0,0],["restic","opensource","g:restic/restic",0,1,0,0,0],["ripgrep","dev","g:BurntSushi/ripgrep",2,0,0,0,0],["RipGrep MSVC","dev","g:BurntSushi/ripgrep",2,0,0,0,0],["Rizin","debug","g:rizinorg/rizin",0,1,0,0,0],["Roblox Manager","roblox","g:Paryx-games/roblox-manager",4,1,1,0,0],["Roblox Studio Mod Manager","roblox","g:MaximumADHD/Roblox-Studio-Mod-Manager",0,1,0,0,0],["robotjs","input","n:robotjs",2,0,0,0,0],["Rufus","opensource","g:pbatard/rufus",0,1,0,0,0],["rufus","opensource","g:pbatard/rufus",0,1,0,0,0],["rustdesk","remote","g:rustdesk/rustdesk",1,0,0,0,0],["scapy","dev","p:scapy",395,2,0,0,0],["scarab","mods","g:fifty-six/Scarab",3,1,0,0,0],["screenshot-desktop","recording","n:screenshot-desktop",8,0,0,0,0],["ScreenToGif","recording","g:NickeManarin/ScreenToGif",1,0,0,0,0],["scripthook","mods","g:scripthookvdotnet/scripthookvdotnet",2,0,0,0,0],["scylla","debug","g:NtQuery/Scylla",0,0,0,0,0],["secretstorage","dev","p:secretstorage",7,0,0,0,0],["sharex","overlay","g:ShareX/ShareX",195,8,0,0,0],["ShareX","overlay","g:ShareX/ShareX",0,1,0,0,0],["SharpKeys","input","g:randyrants/sharpkeys",4,0,0,0,0],["specialk","overlay","g:SpecialKO/SpecialK",2,0,0,0,0],["sqlite3","dev","n:sqlite3",4,0,0,0,0],["streamlink","dev","p:streamlink",254,0,0,0,3],["sudo-prompt","dev","n:sudo-prompt",3,0,0,0,0],["Sunshine","remote","g:LizardByte/Sunshine",40,2,0,0,0],["sunshine","remote","g:LizardByte/Sunshine",23,1,0,0,0],["System Informer","debug","g:winsiderss/si-builds",1,0,0,0,0],["systeminformation","dev","n:systeminformation",267,0,0,0,0],["systeminformer","debug","g:winsiderss/systeminformer",58,0,0,0,0],["TrafficMonitor (Lite)","performance","g:zhongyang219/TrafficMonitor",0,1,0,0,0],["Twinkle Tray","graphics","g:xanderfrangos/twinkle-tray",6,2,0,0,0],["uiautomation","dev","p:uiautomation",6,0,0,0,0],["uiohook-napi","input","n:uiohook-napi",2,0,0,0,0],["ultimate-asi","mods","g:ThirteenAG/Ultimate-ASI-Loader",1,0,0,0,0],["unicorn","dev","p:unicorn",21,0,0,0,1],["upx","dev","g:upx/upx",0,1,0,0,0],["uv","dev","g:astral-sh/uv",2,1,0,0,0],["vencord","opensource","g:Vencord/Installer",1,0,0,0,0],["vencord-cli","opensource","g:Vencord/Installer",1,0,0,0,0],["vgamepad","input","p:vgamepad",15,0,0,0,2],["vigembus","input","g:nefarius/ViGEmBus",1,0,0,0,0],["vortex","mods","g:Nexus-Mods/Vortex",10,2,0,0,0],["win-screen-resolution","dev","n:win-screen-resolution",1,0,0,0,0],["windows-focus-assist","dev","n:windows-focus-assist",2,0,0,0,0],["WinMerge","opensource","g:WinMerge/winmerge",0,1,0,0,0],["winreg","dev","n:winreg",2,0,0,0,0],["winshell","dev","p:winshell",3,0,0,0,0],["winutil","other","g:ChrisTitusTech/winutil",1,0,0,0,0],["wix","dev","g:wixtoolset/wix3",64,0,0,0,0],["wmi","dev","p:wmi",4,0,0,0,0],["x64dbg","debug","g:x64dbg/x64dbg",84,0,0,0,0],["xmrig","other","g:xmrig/xmrig",7,0,1,0,0],["yara-python","dev","p:yara-python",0,0,0,0,0],["yt-dlp","opensource","g:yt-dlp/yt-dlp",0,1,0,0,0],["yt-dlp","opensource","g:yt-dlp/yt-dlp",0,1,0,0,0]];
+/* Leave this empty: the button then downloads the XadedUnmask.exe that sits next to this page. Only fill it in if you host the file somewhere else. */
+const DOWNLOAD = '';
+/* Your Discord invite, like https://discord.gg/abc123. The button shows up when it is filled in. */
+const SERVER = '';
+{
+const $ = id => document.getElementById(id), num = n => n.toLocaleString('en-US'), put = (el, t) => { $(el).textContent = t; };
+const VERDICT = ['Clean', 'Unknown', 'Suspicious', 'Malicious'];
+
+/* the lineup */
+const FILES = [
+  { s: 1, name: 'potassium_executor.exe', av: 'Trojan:Win32/Wacatac', found: ['Its code is scrambled, like most paid executors', 'Nothing harmful in the parts we could read'], why: 'Look it up on VirusTotal first.' },
+  { s: 3, name: 'bladeballmacro.exe', av: 'Trojan:Win32/Wacatac', found: ['Opens your saved browser passwords', 'Takes your Roblox login', 'Sends them to a Discord webhook'], why: 'Password stealer. Don\'t run it.' },
+  { s: 0, name: 'executor_v3.exe', av: 'HackTool:Win32/Injector', found: ['Changes game memory, like every cheat', 'No password, key or wallet code'], why: 'The alarm was a false positive.' }];
+const SHAPE = 'M6 36C6 10 46 2 80 20C114 2 154 10 154 36C154 72 124 84 102 74C90 68 87 57 80 57C73 57 70 68 58 74C36 84 6 72 6 36ZM28 42C38 28 56 30 66 46C54 56 38 55 28 42ZM132 42C122 28 104 30 94 46C106 56 122 55 132 42Z';
+const mask = i => `<svg viewBox="0 0 160 84" aria-hidden="true"><path d="M8 34C-6 30-14 36-30 24M152 34C166 30 174 36 190 24" fill="none" stroke="#ff5fa8" stroke-width="5" stroke-linecap="round"/><path d="M26 30H68V56H26ZM92 30H134V56H92Z" fill="#fff"/><g class="eyes"><circle cx="47" cy="43" r="6.5" fill="#1d1440"/><circle cx="113" cy="43" r="6.5" fill="#1d1440"/></g><path fill="#1d1440" fill-rule="evenodd" d="${SHAPE}"/></svg>`;
+$('files').innerHTML = FILES.map((f, i) => `<button class="f s${f.s}" id="f${i}" aria-expanded="false"><b><span>${f.name.replaceAll('_', '_<wbr>').replace('macro', '<wbr>macro')}</span></b><small>Flagged as ${f.av}</small><span class="body"><span class="bars">${[92, 78, 96, 64, 88, 71, 94, 58].map(w => `<i style="width:${w}%"></i>`).join('')}</span><span class="in"><span class="say">${VERDICT[f.s]}</span>${f.why}<ul>${f.found.map(x => `<li>${x}</li>`).join('')}</ul></span><span class="mask">${mask(i)}</span><span class="pull">Unmask this one</span></span></button>`).join('');
+let tries = 0;
+const START = $('after').textContent;
+FILES.forEach((f, i) => { const b = $('f' + i); b.onclick = () => {
+  if (b.ariaExpanded === 'true') return; b.setAttribute('aria-expanded', 'true'); tries++; $('again').hidden = false; const all = FILES.every((x, k) => $('f' + k).ariaExpanded === 'true');
+  put('after', all ? 'Same kind of alarm on all three, three different answers. These are examples, not results for real downloads.' : f.s === 3 ? (tries === 1 ? 'First try. ' : '') + 'That\'s the thief. The other two got the same kind of alarm, but only this one takes your accounts.' : `Not the thief, as far as we can see. ${f.s === 1 ? 'Part of it is hidden, so we say so.' : 'It only does what cheats do.'} Try another one.`);
+}; });
+$('again').onclick = () => { FILES.forEach((f, i) => $('f' + i).setAttribute('aria-expanded', 'false')); tries = 0; $('again').hidden = true; put('after', START); $('f0').focus(); };
+const eyes = [...document.querySelectorAll('.eyes')];
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) addEventListener('pointermove', e => { for (const g of eyes) { const r = g.ownerSVGElement.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 160); g.setAttribute('transform', `translate(${(x / d * 9 * k).toFixed(1)} ${(y / d * 5 * k).toFixed(1)})`); } }, { passive: true });
+
+/* build a file: the switches are in the same order as in tests/make-demo.ps1 */
+const SIGNS = ['Changes another program\'s memory', 'Scrambled code', 'Writes down what you type', 'Opens saved browser passwords', 'Handles your Roblox login', 'Sends to a built-in Discord webhook', 'Mines crypto', 'Turns off Windows Defender'], NEVER = ['Not signed by a company', 'Sits in AppData or Temp', 'Uses a lot of processor'];
+const RISK = ['none', 'low', 'medium', 'high', 'critical'], SURE = ['low', 'medium', 'high', 'very high'];
+const PRE = [['A cheat menu', [0, 1], [0, 1]], ['A password stealer', [3, 4, 5], [0]], ['A mining app', [6], [2]], ['Clear it', [], []]];
+const ABOUT = ['We read all of it and found nothing harmful.', 'Nothing harmful found, but part of it is hidden.', 'Real warning signs, but not enough proof.', 'Different kinds of proof that fit together, or code only a known trojan has.'];
+const on = new Set(), extra = new Set();
+$('signs').innerHTML = SIGNS.map((s, i) => `<button class="sw" role="switch" id="s${i}" aria-checked="false"><i></i>${s}</button>`).join('') + NEVER.map((s, i) => `<button class="sw" role="switch" id="n${i}" aria-checked="false"><i></i>${s}<em></em></button>`).join('');
+$('presets').innerHTML = PRE.map((p, i) => `<button id="p${i}">${p[0]}</button>`).join(''); $('four').innerHTML = VERDICT.map((v, i) => `<div><h3>${v}</h3>${ABOUT[i]}</div>`).join('');
+function judge() {
+  const n = [...on].reduce((a, i) => a + (1 << i), 0), c = DEMO.codes.substr(n * 5, 5), v = +c[0], name = DEMO.names[parseInt(c.substr(1, 2), 16)], sev = +c[3], sure = +c[4];
+  $('try').dataset.v = v; put('verdict', VERDICT[v]); put('what', name.replace(/ \+ /g, ', ') || ['No harmful signs', 'Part of it is hidden'][v]);
+  put('because', !on.size && !extra.size ? 'An empty file. Switch something on.' : v === 0 ? (on.size ? 'Normal programs do this too. An antivirus may still flag it, and that is a false positive.' : 'None of that says anything bad about a file, so it never counts.') : v === 1 ? 'Nothing harmful in the parts we can read. We can\'t see all of it, so we say that and don\'t guess.' : v === 2 ? 'That needs a look, but it isn\'t proof. Some real programs do this. Add something that fits with it and see what happens.' : 'Now different kinds of evidence fit together. That is what we call proof.');
+  $('g1').style.width = [0, 25, 50, 75, 100][v > 1 ? sev : 0] + '%'; put('t1', v > 1 ? RISK[sev] : 'none'); $('g2').style.width = v > 1 ? [25, 50, 80, 100][sure] + '%' : v ? '25%' : on.size || extra.size ? '80%' : '0'; put('t2', v > 1 ? SURE[sure] : v ? 'low' : on.size || extra.size ? 'high' : '');
+  SIGNS.forEach((s, i) => $('s' + i).setAttribute('aria-checked', on.has(i))); NEVER.forEach((s, i) => { const b = $('n' + i); b.setAttribute('aria-checked', extra.has(i)); b.lastChild.textContent = extra.has(i) ? 'Never counts' : ''; }); [...$('four').children].forEach((d, i) => d.classList.toggle('on', i === v));
+}
+const flip = (set, i) => { set.has(i) ? set.delete(i) : set.add(i); judge(); };
+SIGNS.forEach((s, i) => $('s' + i).onclick = () => flip(on, i)); NEVER.forEach((s, i) => $('n' + i).onclick = () => flip(extra, i));
+PRE.forEach((p, i) => $('p' + i).onclick = () => { on.clear(); extra.clear(); p[1].forEach(x => on.add(x)); p[2].forEach(x => extra.add(x)); judge(); });
+PRE[0][1].forEach(x => on.add(x)); extra.add(0); judge();
+
+/* the tested apps: every dot is one real file */
+const KIND = { roblox: 'Roblox tool', launcher: 'Game launcher', mods: 'Mod tool', overlay: 'Overlay', performance: 'Performance tool', graphics: 'Graphics tool', input: 'Keyboard, mouse or controller tool', dev: 'Developer tool', debug: 'Debugging tool', remote: 'Remote access tool', recording: 'Recording tool', opensource: 'Open source utility', other: 'Tool that does risky things on purpose' };
+const ORDER = Object.keys(KIND), LIST = APPS.map(a => ({ name: a[0], kind: a[1], page: a[2], n: a.slice(3), total: a.slice(3).reduce((x, y) => x + y, 0) })).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.name.localeCompare(b.name));
+let at = 0; for (const a of LIST) { a.from = at; at += a.total; }
+const COLOR = ['', '#e09000', '#ff2f8f', '#c01038', ''], cv = $('dots'), skipped = TESTED.files - TESTED.clean - TESTED.unknown - TESTED.suspicious - TESTED.malicious; let picked = null, over = null, grid = null;
+put('nohit', `${num(TESTED.files)} files from real apps, ${TESTED.malicious} called malicious`);
+put('tline', `Every rule has to get through ${TESTED.apps} legitimate downloads before it goes into the app: Roblox tools, mod managers, overlays, macro tools, debuggers and more. Each one has its own SHA-256 and a known origin.`);
+put('honest', 'These apps also helped fix the rules, so the number shows that nothing broke, not how often it is right in the wild. The fairest number we have: 65 of these downloads were scanned once before the rules had seen them. Two were wrongly called malicious. Both are fixed, and new apps will bring new mistakes.');
+$('keys').innerHTML = [['clean', 'var(--dot)'], ['unknown', COLOR[1]], ['suspicious', COLOR[2]]].map(([k, c]) => `<li><i style="background:${c}"></i>${num(TESTED[k])} ${k}</li>`).join('') + (skipped ? `<li>${skipped} empty or unreadable</li>` : '');
+function draw() {
+  const w = cv.clientWidth; if (!w) return; const gap = w > 900 ? 8 : w > 560 ? 7 : 4.6, cols = Math.floor(w / gap), h = Math.ceil(at / cols) * gap + 6, dpr = Math.min(3, devicePixelRatio || 1), g = cv.getContext('2d'); grid = { gap, cols };
+  cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px'; g.scale(dpr, dpr); const base = getComputedStyle($('keys').querySelector('i')).backgroundColor, hot = over || picked;
+  for (const a of LIST) { let i = a.from; g.globalAlpha = hot && hot !== a ? .28 : 1;
+    a.n.forEach((count, v) => { g.fillStyle = COLOR[v] || base; const r = (hot === a ? 3.1 : v === 2 || v === 3 ? 4.2 : v === 1 ? 2.6 : 2) * gap / 8; for (let k = 0; k < count; k++, i++) { g.beginPath(); g.arc((i % cols + .5) * gap, (Math.floor(i / cols) + .5) * gap + 3, r, 0, 7); g.fill(); } }); }
+  g.globalAlpha = 1;
+}
+function tell(a) {
+  const el = $('info'); el.replaceChildren(); if (!a) { el.textContent = 'Point at a dot, or search for an app you know.'; return; }
+  const b = document.createElement('b'); b.textContent = a.name; const parts = ['clean', 'unknown', 'suspicious', 'malicious'].map((v, i) => a.n[i] ? `${num(a.n[i])} ${v}` : '').filter(Boolean).join(', '); el.append(b, `. ${KIND[a.kind] || a.kind}. ${num(a.total)} file${a.total === 1 ? '' : 's'}: ${parts || 'nothing to read'}. `);
+  const [t, id] = [a.page[0], a.page.slice(2)], url = t === 'g' ? 'https://github.com/' + id : t === 'n' ? 'https://www.npmjs.com/package/' + id : t === 'p' ? 'https://pypi.org/project/' + id : ''; if (url) { const l = document.createElement('a'); l.href = url; l.textContent = 'Where it comes from'; el.append(l); }
+}
+const hit = e => { const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / grid.gap), y = Math.floor((e.clientY - r.top - 3) / grid.gap), i = y * grid.cols + x; return x < grid.cols && i >= 0 && i < at ? LIST.find(a => i >= a.from && i < a.from + a.total) : null; };
+cv.onpointermove = e => { if (e.pointerType === 'touch') return; const a = hit(e); if (a !== over) { over = a; tell(over || picked); draw(); } }; cv.onpointerleave = () => { over = null; tell(picked); draw(); };
+cv.onclick = e => { const a = hit(e); picked = picked === a ? null : a; over = null; tell(picked); draw(); };
+const POPULAR = ['bloxstrap', 'fishstrap', 'vencord', 'OBS Studio', 'x64dbg', 'xmrig'];
+function search() {
+  const q = $('q').value.trim().toLowerCase(), found = q ? LIST.filter(a => a.name.toLowerCase().includes(q) || (KIND[a.kind] || '').toLowerCase().includes(q)).sort((a, b) => b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q)).slice(0, 7) : POPULAR.map(p => LIST.find(a => a.name === p)).filter(Boolean); $('picks').replaceChildren();
+  for (const a of found) { const b = document.createElement('button'); b.className = 'small'; b.textContent = a.name; b.onclick = () => { picked = a; tell(a); draw(); }; $('picks').append(b); }
+  if (q && !found.length) $('picks').textContent = 'Not in the test collection. That says nothing about the app.'; if (q && found.length) { picked = found[0]; tell(picked); draw(); }
+}
+$('q').oninput = search; search(); tell(null);
+const see = new ResizeObserver(draw); see.observe(cv); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', draw); const theme = new MutationObserver(draw); theme.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+
+/* download, and a quick check of a copy you have */
+const [y, m, d] = RELEASE.date.split('-').map(Number);
+put('ver', 'V' + RELEASE.version); put('facts', `XadedUnmask.exe, ${(RELEASE.size / 1048576).toFixed(1)} MB, released ${new Date(y, m - 1, d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}.`);
+const host = location.hostname.match(/^([\w-]+)\.github\.io$/), repo = location.pathname.split('/')[1], home = host && repo ? `https://github.com/${host[1]}/${repo}` : '';
+if (/^https:\/\//.test(DOWNLOAD)) $('get').href = DOWNLOAD;
+if ('claude' in self || /claude/.test(location.hostname)) $('get').onclick = e => { e.preventDefault(); $('ask').textContent = 'Downloads are switched off in this preview. On your own site, this button downloads the app.'; $('ask').hidden = false; };
+if (home) { $('repolink').href = home + '/tree/HEAD/tests'; $('repo').hidden = false; } if (/^https:\/\/(discord\.gg|discord\.com\/invite)\//.test(SERVER)) { $('server').href = SERVER; $('server').hidden = false; }
+const say = (s, a, b) => { $('drop').dataset.s = s; put('dt', a); put('dd', b); put('pick', 'Check another file'); };
+async function check(f) {
+  if (!f) return; if (!(self.crypto && crypto.subtle)) return say('', 'This browser can\'t do it here', 'Open the full checker instead.'); if (/\.(zip|rar|7z)$/i.test(f.name)) return say('', 'Unpack it first', 'Drop the XadedUnmask.exe that is inside.'); if (f.size > 3e8) return say('no', 'Not the official file', 'It is far too big. Don\'t open it.');
+  say('', 'Checking...', 'Reading it on your computer.');
+  try { const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer()))].map(b => b.toString(16).padStart(2, '0')).join(''); h === RELEASE.sha ? say('yes', 'It\'s the real one', `Every part of it matches the official V${RELEASE.version}.`) : say('no', 'This doesn\'t match', 'It could be a fake, a broken download or an older version. Don\'t open it. Get a new one.'); } catch (e) { say('', 'Couldn\'t read that file', 'Close it in other programs and try again.'); }
+}
+$('pick').onclick = () => $('file').click(); $('file').onchange = e => { check(e.target.files[0]); e.target.value = ''; };
+for (const n of ['dragover', 'drop']) addEventListener(n, e => e.preventDefault()); $('drop').ondragover = () => $('drop').classList.add('over'); $('drop').ondragleave = () => $('drop').classList.remove('over'); $('drop').ondrop = e => { $('drop').classList.remove('over'); check(e.dataTransfer.files[0]); };
+
+const COINS = [['sol', 'Solana', 'HaABMr9dRgmoS5FYGmME4EGCNqyTtnnrgYiMcwG3fzPY'], ['btc', 'Bitcoin', 'bc1qaxf6yh5uq6whsw7l4mhcprsktz3wrt360xum9l'], ['eth', 'Ethereum', '0x859A11e5316265a3DfD3641226e875F50B01596D'], ['usdt', 'USDT (ERC-20 only)', '0x859A11e5316265a3DfD3641226e875F50B01596D']];
+$('coins').innerHTML = COINS.map(([id, name, a]) => `<div><img src="img/coin_${id}.png" alt="" width="36" height="36"><dt>${name}</dt><dd><code>${a}</code></dd><button class="small" id="copy-${id}">Copy</button></div>`).join('');
+for (const [id, , a] of COINS) $('copy-' + id).onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(a); b.textContent = 'Copied'; } catch (x) { b.textContent = 'Select it'; } setTimeout(() => b.textContent = 'Copy', 1800); };
+}
+</script>
+</body>
+</html>
