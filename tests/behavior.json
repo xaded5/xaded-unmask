@@ -1,0 +1,21 @@
+[
+ {"id":"story-rat","what":"malware","expect":"BEH-RAT","confidence":"high","facts":{},"events":["persist","net","sensitive"],"note":"Unknown program sets itself to start, reaches into lsass and talks to a tunnel address"},
+ {"id":"story-rat-hidden","what":"malware","expect":"BEH-RAT","facts":{},"events":["persist","hidden","net"],"note":"Starts with Windows, hidden PowerShell, odd address"},
+ {"id":"story-stealer","what":"malware","expect":"BEH-STEAL","facts":{},"events":["data","net"],"note":"Opens the browser's login file, then talks to an odd address"},
+ {"id":"story-miner","what":"malware","expect":"BEH-MINE","facts":{},"events":["mine","persist","busy"],"note":"Mining pool and starts by itself"},
+ {"id":"story-keylogger","what":"malware","expect":"BEH-KEYS","facts":{"Typing":true},"events":["persist","net"],"note":"Has key logging code, starts by itself, sends"},
+ {"id":"story-hide","what":"malware","expect":"BEH-HIDE","facts":{},"events":["tamper","persist"],"note":"Adds a Defender exclusion, then sets itself to start"},
+ {"id":"story-reach","what":"malware","expect":"BEH-REACH","facts":{},"events":["sensitive","persist"],"note":"Reaches into other programs and stays"},
+ {"id":"story-signed-stolen","what":"malware","expect":"BEH-RAT","facts":{"Signed":true,"Publisher":"Someone"},"events":["persist","net","sensitive","hidden"],"note":"A signature does not hide a full story"},
+ {"id":"calm-unsigned","what":"legit","expect":"","facts":{},"events":["start","online","busy","dropped"],"note":"Unsigned, busy, online, opened by another program"},
+ {"id":"calm-busy-startup","what":"legit","expect":"","facts":{},"events":["persist","busy","online"],"note":"Starts with Windows and uses a lot of processor"},
+ {"id":"calm-injector","what":"legit","expect":"","facts":{"Code":true},"events":["start","online"],"note":"A cheat with odd code that only goes online"},
+ {"id":"calm-lone-sensitive","what":"legit","expect":"","facts":{},"events":["sensitive"],"note":"One thing alone, even a strong one"},
+ {"id":"calm-lone-net","what":"legit","expect":"","facts":{},"events":["net","start"],"note":"Game server tool on an odd port"},
+ {"id":"calm-chat-app","what":"legit","expect":"","facts":{"Signed":true,"Publisher":"Discord Inc."},"events":["persist","online","start"],"note":"Signed chat app that starts with Windows"},
+ {"id":"calm-backup","what":"legit","expect":"","facts":{"Signed":true,"Publisher":"Backup Co"},"events":["persist","data"],"note":"Signed backup software reads browser files and starts with Windows"},
+ {"id":"calm-remote-help","what":"legit","expect":"","facts":{"Signed":true,"Publisher":"TeamViewer"},"events":["persist","net"],"note":"Signed remote help tool"},
+ {"id":"calm-antivirus","what":"legit","expect":"","facts":{"Signed":true,"Publisher":"Some Security"},"events":["sensitive","persist"],"note":"Signed security software looks into other programs"},
+ {"id":"calm-windows","what":"legit","expect":"","facts":{"Windows":true,"Signed":true},"events":["persist","net","sensitive","hidden"],"note":"A part of Windows"},
+ {"id":"calm-script-installer","what":"legit","expect":"","facts":{},"events":["hidden","online"],"note":"Installer that runs a hidden command"}
+]

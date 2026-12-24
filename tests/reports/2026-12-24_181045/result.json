@@ -1,0 +1,1252 @@
+{
+  "when": "2026-12-24T18:10:45.8470745-05:00",
+  "engine": "229658e8a45d7127439fe5dba9a77faa331dc88ad917772ae758308fb02e9ad6",
+  "passed": 359,
+  "failed": [],
+  "apps": 203,
+  "files": 11011,
+  "unread": 34,
+  "clean": 10849,
+  "unknown": 124,
+  "suspicious": 4,
+  "malicious": 0,
+  "truePositives": 20,
+  "falseNegatives": 0,
+  "falsePositives": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "categories": [
+    {
+      "id": "roblox",
+      "name": "Roblox tools",
+      "apps": 6,
+      "unsigned": 5,
+      "files": 11.0,
+      "clean": 5.0,
+      "unknown": 5.0,
+      "suspicious": 1.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "launcher",
+      "name": "Game launchers",
+      "apps": 8,
+      "unsigned": 6,
+      "files": 129.0,
+      "clean": 123.0,
+      "unknown": 6.0,
+      "suspicious": 0.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "mods",
+      "name": "Mods and mod managers",
+      "apps": 11,
+      "unsigned": 9,
+      "files": 185.0,
+      "clean": 174.0,
+      "unknown": 11.0,
+      "suspicious": 0.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "overlay",
+      "name": "Overlays",
+      "apps": 5,
+      "unsigned": 2,
+      "files": 208.0,
+      "clean": 199.0,
+      "unknown": 9.0,
+      "suspicious": 0.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "performance",
+      "name": "Performance monitoring",
+      "apps": 8,
+      "unsigned": 4,
+      "files": 151.0,
+      "clean": 147.0,
+      "unknown": 4.0,
+      "suspicious": 0.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "graphics",
+      "name": "Graphics tools",
+      "apps": 5,
+      "unsigned": 3,
+      "files": 43.0,
+      "clean": 39.0,
+      "unknown": 4.0,
+      "suspicious": 0.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "input",
+      "name": "Keyboard, mouse and controllers",
+      "apps": 22,
+      "unsigned": 12,
+      "files": 178.0,
+      "clean": 171.0,
+      "unknown": 7.0,
+      "suspicious": 0.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "dev",
+      "name": "Developer tools",
+      "apps": 78,
+      "unsigned": 29,
+      "files": 5736.0,
+      "clean": 5716.0,
+      "unknown": 20.0,
+      "suspicious": 0.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "debug",
+      "name": "Debugging tools",
+      "apps": 16,
+      "unsigned": 5,
+      "files": 2375.0,
+      "clean": 2354.0,
+      "unknown": 21.0,
+      "suspicious": 0.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "remote",
+      "name": "Remote access",
+      "apps": 10,
+      "unsigned": 2,
+      "files": 225.0,
+      "clean": 220.0,
+      "unknown": 5.0,
+      "suspicious": 0.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "recording",
+      "name": "Screen recording",
+      "apps": 7,
+      "unsigned": 2,
+      "files": 155.0,
+      "clean": 152.0,
+      "unknown": 3.0,
+      "suspicious": 0.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "opensource",
+      "name": "Open source utilities",
+      "apps": 22,
+      "unsigned": 10,
+      "files": 846.0,
+      "clean": 817.0,
+      "unknown": 29.0,
+      "suspicious": 0.0,
+      "malicious": 0.0,
+      "wrong": 0
+    },
+    {
+      "id": "other",
+      "name": "Tools that really do risky things",
+      "apps": 5,
+      "unsigned": 3,
+      "files": 735.0,
+      "clean": 732.0,
+      "unknown": 0.0,
+      "suspicious": 3.0,
+      "malicious": 0.0,
+      "wrong": 0
+    }
+  ],
+  "rules": [
+    {
+      "id": "NAME-01",
+      "name": "mentions known malware by name",
+      "caught": 1,
+      "legit": 0,
+      "wrong": 0
+    },
+    {
+      "id": "CODE-01",
+      "name": "carries code that only a known trojan has",
+      "caught": 2,
+      "legit": 2,
+      "wrong": 0
+    },
+    {
+      "id": "RAT-01",
+      "name": "uses a free tunnel or dynamic DNS address",
+      "caught": 1,
+      "legit": 7,
+      "wrong": 0
+    },
+    {
+      "id": "RAT-02",
+      "name": "can capture your screen",
+      "caught": 1,
+      "legit": 12,
+      "wrong": 0
+    },
+    {
+      "id": "RAT-03",
+      "name": "can run hidden commands",
+      "caught": 2,
+      "legit": 8,
+      "wrong": 0
+    },
+    {
+      "id": "RAT-04",
+      "name": "downloads its settings from a paste site",
+      "caught": 0,
+      "legit": 1,
+      "wrong": 0
+    },
+    {
+      "id": "KEY-01",
+      "name": "hooks into the keyboard",
+      "caught": 2,
+      "legit": 69,
+      "wrong": 0
+    },
+    {
+      "id": "KEY-02",
+      "name": "reads key presses",
+      "caught": 1,
+      "legit": 70,
+      "wrong": 0
+    },
+    {
+      "id": "LOG-01",
+      "name": "saves typed keys to a log",
+      "caught": 1,
+      "legit": 2,
+      "wrong": 0
+    },
+    {
+      "id": "LOG-02",
+      "name": "marks special keys in a log",
+      "caught": 2,
+      "legit": 6,
+      "wrong": 0
+    },
+    {
+      "id": "SEND-01",
+      "name": "sends data to a Discord webhook",
+      "caught": 3,
+      "legit": 3,
+      "wrong": 0
+    },
+    {
+      "id": "SEND-02",
+      "name": "has a complete Discord webhook address built in",
+      "caught": 2,
+      "legit": 0,
+      "wrong": 0
+    },
+    {
+      "id": "CTX-01",
+      "name": "contains a web browser engine",
+      "caught": 0,
+      "legit": 9,
+      "wrong": 0
+    },
+    {
+      "id": "SEND-03",
+      "name": "sends data to a Telegram bot",
+      "caught": 3,
+      "legit": 4,
+      "wrong": 0
+    },
+    {
+      "id": "SEND-04",
+      "name": "can send email",
+      "caught": 0,
+      "legit": 2,
+      "wrong": 0
+    },
+    {
+      "id": "STEAL-01",
+      "name": "goes after your Roblox login cookie",
+      "caught": 1,
+      "legit": 2,
+      "wrong": 0
+    },
+    {
+      "id": "STEAL-02",
+      "name": "goes after saved browser passwords",
+      "caught": 5,
+      "legit": 4,
+      "wrong": 0
+    },
+    {
+      "id": "STEAL-03",
+      "name": "reads browser cookies",
+      "caught": 4,
+      "legit": 9,
+      "wrong": 0
+    },
+    {
+      "id": "STEAL-04",
+      "name": "goes after Discord login tokens",
+      "caught": 2,
+      "legit": 0,
+      "wrong": 0
+    },
+    {
+      "id": "STEAL-05",
+      "name": "unlocks browser encryption keys",
+      "caught": 2,
+      "legit": 62,
+      "wrong": 0
+    },
+    {
+      "id": "STEAL-06",
+      "name": "goes after crypto wallets",
+      "caught": 2,
+      "legit": 1,
+      "wrong": 0
+    },
+    {
+      "id": "MINE-01",
+      "name": "connects to a mining pool",
+      "caught": 1,
+      "legit": 1,
+      "wrong": 0
+    },
+    {
+      "id": "MINE-02",
+      "name": "contains miner settings",
+      "caught": 1,
+      "legit": 1,
+      "wrong": 0
+    },
+    {
+      "id": "MINE-03",
+      "name": "names a miner or mining pool",
+      "caught": 0,
+      "legit": 7,
+      "wrong": 0
+    },
+    {
+      "id": "LOCK-01",
+      "name": "deletes Windows backup copies",
+      "caught": 1,
+      "legit": 1,
+      "wrong": 0
+    },
+    {
+      "id": "LOCK-02",
+      "name": "contains ransom note wording",
+      "caught": 1,
+      "legit": 0,
+      "wrong": 0
+    },
+    {
+      "id": "LOCK-03",
+      "name": "encrypts files",
+      "caught": 1,
+      "legit": 103,
+      "wrong": 0
+    },
+    {
+      "id": "EVADE-01",
+      "name": "turns off or weakens Windows Defender",
+      "caught": 1,
+      "legit": 1,
+      "wrong": 0
+    },
+    {
+      "id": "EVADE-02",
+      "name": "turns off the firewall",
+      "caught": 0,
+      "legit": 0,
+      "wrong": 0
+    },
+    {
+      "id": "START-01",
+      "name": "adds itself to startup",
+      "caught": 0,
+      "legit": 24,
+      "wrong": 0
+    },
+    {
+      "id": "MOD-01",
+      "name": "reads or changes another program's memory",
+      "caught": 0,
+      "legit": 106,
+      "wrong": 0
+    },
+    {
+      "id": "MOD-02",
+      "name": "changes Roblox settings files",
+      "caught": 0,
+      "legit": 6,
+      "wrong": 0
+    },
+    {
+      "id": "HIDE-01",
+      "name": "has its code scrambled so nobody can read it",
+      "caught": 0,
+      "legit": 7,
+      "wrong": 0
+    },
+    {
+      "id": "LOAD-01",
+      "name": "downloads more files when it runs",
+      "caught": 0,
+      "legit": 80,
+      "wrong": 0
+    },
+    {
+      "id": "INST-01",
+      "name": "is an installer",
+      "caught": 0,
+      "legit": 30,
+      "wrong": 0
+    }
+  ],
+  "flagged": [
+    {
+      "app": "xmrig",
+      "file": "xmrig.zip/xmrig-6.22.2/xmrig.exe",
+      "verdict": "Suspicious",
+      "labels": "Possible miner, or mining software",
+      "cause": "",
+      "known": true,
+      "rules": [
+        "MINE-01 strong: stratum+tcp://",
+        "MINE-02 medium: --donate-level",
+        "MINE-03 medium: xmrig",
+        "MOD-01 weak: VirtualAllocEx"
+      ]
+    },
+    {
+      "app": "optimizer",
+      "file": "optimizer.exe/optimizer.exe",
+      "verdict": "Suspicious",
+      "labels": "Disables antivirus",
+      "cause": "EVADE-01",
+      "known": true,
+      "rules": [
+        "RAT-03 medium: cmd.exe /c",
+        "STEAL-02 medium: Login Data",
+        "EVADE-01 strong: DisableAntiSpyware",
+        "START-01 weak: CurrentVersion\\Run",
+        "LOAD-01 weak: DownloadFileTaskAsync"
+      ]
+    },
+    {
+      "app": "impacket",
+      "file": "impacket-0.13.1-py3-none-any.whl/impacket/examples/secretsdump.py",
+      "verdict": "Suspicious",
+      "labels": "Possible file locker, or a backup tool",
+      "cause": "LOCK-01",
+      "known": true,
+      "rules": [
+        "LOCK-01 strong: vssadmin delete shadows"
+      ]
+    },
+    {
+      "app": "Roblox Manager",
+      "file": "paryx_robloxmanager__roblox-manager-v2.10.1-windows-x64-setup.exe/inside/rm_tauri.exe",
+      "verdict": "Suspicious",
+      "labels": "Possible password stealer",
+      "cause": "",
+      "known": true,
+      "rules": [
+        "KEY-01 medium: GetRawInputData",
+        "KEY-02 weak: GetAsyncKeyState",
+        "SEND-01 medium: discord.com/api/webhooks/",
+        "STEAL-01 medium: .ROBLOSECURITY",
+        "STEAL-03 medium: ENCRYPTED_VALUE",
+        "MOD-02 context: ClientAppSettings.json"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "Id": "malware-stealer",
+      "What": "malware",
+      "Note": "Takes browser and Discord logins and sends them out",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "SEND-01",
+        "STEAL-02",
+        "STEAL-03",
+        "STEAL-04"
+      ]
+    },
+    {
+      "Id": "malware-stealer-telegram",
+      "What": "malware",
+      "Note": "Browser logins and wallets, sent to Telegram",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "SEND-03",
+        "STEAL-02",
+        "STEAL-05",
+        "STEAL-06"
+      ]
+    },
+    {
+      "Id": "malware-stealer-no-address",
+      "What": "malware",
+      "Note": "Unlocks and takes three kinds of logins, the address is hidden",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "STEAL-02",
+        "STEAL-03",
+        "STEAL-04",
+        "STEAL-05",
+        "STEAL-06"
+      ]
+    },
+    {
+      "Id": "malware-keylogger",
+      "What": "malware",
+      "Note": "Hooks keys, writes them down, sends them out",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "KEY-01",
+        "KEY-02",
+        "LOG-01",
+        "LOG-02",
+        "SEND-03"
+      ]
+    },
+    {
+      "Id": "malware-locker",
+      "What": "malware",
+      "Note": "Wipes backups and shows a ransom note",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "LOCK-01",
+        "LOCK-02",
+        "LOCK-03"
+      ]
+    },
+    {
+      "Id": "malware-hidden-miner",
+      "What": "malware",
+      "Note": "Mines while hiding from Defender",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "RAT-03",
+        "MINE-01",
+        "MINE-02",
+        "EVADE-01"
+      ]
+    },
+    {
+      "Id": "malware-xworm-code",
+      "What": "malware",
+      "Note": "Code only this trojan has",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "very high",
+      "Ok": true,
+      "Rules": [
+        "CODE-01"
+      ]
+    },
+    {
+      "Id": "malware-asyncrat-code",
+      "What": "malware",
+      "Note": "Code only this trojan has",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "very high",
+      "Ok": true,
+      "Rules": [
+        "CODE-01"
+      ]
+    },
+    {
+      "Id": "malware-named-stealer",
+      "What": "malware",
+      "Note": "Named trojan together with password theft code",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "NAME-01",
+        "STEAL-02",
+        "STEAL-03"
+      ]
+    },
+    {
+      "Id": "malware-unknown-rat",
+      "What": "malware",
+      "Note": "Remote control through a tunnel, reports to Telegram",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "RAT-01",
+        "RAT-02",
+        "RAT-03",
+        "SEND-03"
+      ]
+    },
+    {
+      "Id": "malware-roblox-cookie-stealer",
+      "What": "malware",
+      "Note": "Takes Roblox and browser logins and sends them to an address that is built in",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "SEND-01",
+        "SEND-02",
+        "STEAL-01",
+        "STEAL-02",
+        "STEAL-03"
+      ]
+    },
+    {
+      "Id": "malware-keylogger-webhook",
+      "What": "malware",
+      "Note": "Hooks keys, marks them, and sends them to an address that is built in",
+      "Expected": "Malicious",
+      "Got": "Malicious",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "KEY-01",
+        "LOG-02",
+        "SEND-01",
+        "SEND-02"
+      ]
+    },
+    {
+      "Id": "single-injection",
+      "What": "single",
+      "Note": "Injection alone is how every cheat, overlay and debugger works",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "MOD-01"
+      ]
+    },
+    {
+      "Id": "single-obfuscated",
+      "What": "single",
+      "Note": "Scrambled code alone",
+      "Expected": "Unknown at most",
+      "Got": "Unknown",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "HIDE-01"
+      ]
+    },
+    {
+      "Id": "weak-all-together",
+      "What": "single",
+      "Note": "Ten weak signs at once are still not proof",
+      "Expected": "Unknown at most",
+      "Got": "Unknown",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "RAT-02",
+        "KEY-02",
+        "SEND-04",
+        "STEAL-05",
+        "LOCK-03",
+        "START-01",
+        "MOD-01",
+        "HIDE-01",
+        "LOAD-01",
+        "INST-01"
+      ]
+    },
+    {
+      "Id": "single-remote-cookie-webhook",
+      "What": "single",
+      "Note": "Roblox cookie and a webhook: worth a look, not proof",
+      "Expected": "Suspicious at most",
+      "Got": "Suspicious",
+      "Confidence": "medium",
+      "Ok": true,
+      "Rules": [
+        "SEND-01",
+        "STEAL-01"
+      ]
+    },
+    {
+      "Id": "single-hooks-and-dll-injection",
+      "What": "single",
+      "Note": "DLL injection, hooks and scrambled code together are still normal for cheats and overlays",
+      "Expected": "Unknown at most",
+      "Got": "Unknown",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "KEY-01",
+        "KEY-02",
+        "MOD-01",
+        "HIDE-01"
+      ]
+    },
+    {
+      "Id": "fixed-go-tls-keylog",
+      "What": "regression",
+      "Note": "Vencord installer, 2026-12-24: Go encryption text was read as a keylogger",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "KEY-01",
+        "KEY-02"
+      ]
+    },
+    {
+      "Id": "fixed-go-struct-keylog",
+      "What": "regression",
+      "Note": "Vencord installer, 2026-12-24: a Go type name was read as a key log",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "KEY-01",
+        "KEY-02",
+        "STEAL-05",
+        "MOD-01"
+      ]
+    },
+    {
+      "Id": "fixed-openssl-keylogfile",
+      "What": "regression",
+      "Note": "Softphones and curl write TLS key logs for debugging",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "KEY-01",
+        "KEY-02"
+      ]
+    },
+    {
+      "Id": "fixed-browser-engine",
+      "What": "regression",
+      "Note": "Executors and launchers with a built-in browser",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "CTX-01",
+        "MOD-01"
+      ]
+    },
+    {
+      "Id": "fixed-antivirus-list",
+      "What": "regression",
+      "Note": "Antivirus and anti-cheat tools list trojan names",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "NAME-01"
+      ]
+    },
+    {
+      "Id": "fixed-trojan-name-in-text",
+      "What": "regression",
+      "Note": "Guides and changelogs mention a trojan",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "NAME-01"
+      ]
+    },
+    {
+      "Id": "fixed-backup-tool",
+      "What": "regression",
+      "Note": "Backup tools manage shadow copies",
+      "Expected": "Suspicious at most",
+      "Got": "Suspicious",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "LOCK-01"
+      ]
+    },
+    {
+      "Id": "fixed-xmrig",
+      "What": "regression",
+      "Note": "xmrig 6.22.2, 2026-12-24: a miner people install on purpose was called malicious",
+      "Expected": "Suspicious at most",
+      "Got": "Suspicious",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "MINE-01",
+        "MINE-02",
+        "MINE-03",
+        "MOD-01"
+      ]
+    },
+    {
+      "Id": "fixed-miner-with-startup",
+      "What": "regression",
+      "Note": "Mining apps offer to start with Windows",
+      "Expected": "Suspicious at most",
+      "Got": "Suspicious",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "MINE-01",
+        "MINE-03",
+        "START-01"
+      ]
+    },
+    {
+      "Id": "fixed-defender-optimizer",
+      "What": "regression",
+      "Note": "Optimizer 16.7: Windows tweak tools can turn Defender off",
+      "Expected": "Suspicious at most",
+      "Got": "Suspicious",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "EVADE-01",
+        "START-01"
+      ]
+    },
+    {
+      "Id": "fixed-hotkeys-and-webhook",
+      "What": "regression",
+      "Note": "Cheat menus with hotkeys and a login webhook",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "KEY-02",
+        "SEND-01",
+        "MOD-01"
+      ]
+    },
+    {
+      "Id": "fixed-account-manager",
+      "What": "regression",
+      "Note": "Roblox account managers handle the cookie you give them",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "STEAL-01",
+        "STEAL-05"
+      ]
+    },
+    {
+      "Id": "fixed-cookie-library",
+      "What": "regression",
+      "Note": "browser-cookie3 and import tools read cookies for you",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "STEAL-03",
+        "STEAL-05"
+      ]
+    },
+    {
+      "Id": "fixed-quasar-framework",
+      "What": "regression",
+      "Note": "The Quasar web framework is not Quasar RAT",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": []
+    },
+    {
+      "Id": "fixed-browser-executor-webhook",
+      "What": "regression",
+      "Note": "2026-12-24: an executor with a built-in browser and a webhook was called a password stealer",
+      "Expected": "Suspicious at most",
+      "Got": "Suspicious",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "SEND-01",
+        "CTX-01",
+        "MOD-01",
+        "HIDE-01"
+      ]
+    },
+    {
+      "Id": "fixed-miner-with-notifications",
+      "What": "regression",
+      "Note": "2026-12-24: mining tools that send Telegram alerts were called malicious",
+      "Expected": "Suspicious at most",
+      "Got": "Suspicious",
+      "Confidence": "medium",
+      "Ok": true,
+      "Rules": [
+        "RAT-03",
+        "SEND-03",
+        "MINE-01",
+        "MINE-02"
+      ]
+    },
+    {
+      "Id": "fixed-script-hub",
+      "What": "regression",
+      "Note": "2026-12-24: script hubs with a paste site and a webhook were called a RAT",
+      "Expected": "Suspicious at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "RAT-02",
+        "RAT-04",
+        "KEY-02",
+        "SEND-01",
+        "MOD-01"
+      ]
+    },
+    {
+      "Id": "fixed-macro-recorder",
+      "What": "regression",
+      "Note": "2026-12-24: macro recorders that run commands were called a keylogger",
+      "Expected": "Suspicious at most",
+      "Got": "Suspicious",
+      "Confidence": "medium",
+      "Ok": true,
+      "Rules": [
+        "RAT-03",
+        "KEY-01",
+        "KEY-02",
+        "LOG-02"
+      ]
+    },
+    {
+      "Id": "fixed-cpm-names-in-bat",
+      "What": "regression",
+      "Note": "bat 0.27.0, 2026-12-24: syntax names in another upper and lower case were read as AsyncRAT",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "CODE-01"
+      ]
+    },
+    {
+      "Id": "fixed-roblox-manager",
+      "What": "regression",
+      "Note": "Roblox Manager 2.10.1, 2026-12-24: an account manager with browser import and a webhook you type in was called a password stealer",
+      "Expected": "Suspicious at most",
+      "Got": "Suspicious",
+      "Confidence": "medium",
+      "Ok": true,
+      "Rules": [
+        "SEND-01",
+        "STEAL-01",
+        "STEAL-03",
+        "MOD-01"
+      ]
+    },
+    {
+      "Id": "fixed-ffmpeg-tls",
+      "What": "regression",
+      "Note": "ffmpeg 9.1, 2026-12-24: a TLS option called keylog was read as a key log",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "KEY-01",
+        "KEY-02"
+      ]
+    },
+    {
+      "Id": "fixed-browser-key-names",
+      "What": "regression",
+      "Note": "OBS 32.2.2, 2026-12-24: key names in the built-in browser were read as a key log",
+      "Expected": "Clean at most",
+      "Got": "Clean",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "KEY-01",
+        "KEY-02",
+        "CTX-01"
+      ]
+    },
+    {
+      "Id": "fixed-roblox-macro",
+      "What": "regression",
+      "Note": "Roblox macros know key names and post progress to a webhook you type in",
+      "Expected": "Suspicious at most",
+      "Got": "Suspicious",
+      "Confidence": "medium",
+      "Ok": true,
+      "Rules": [
+        "KEY-01",
+        "KEY-02",
+        "LOG-02",
+        "SEND-01",
+        "MOD-01"
+      ]
+    },
+    {
+      "Id": "story-rat",
+      "What": "behavior malware",
+      "Note": "Unknown program sets itself to start, reaches into lsass and talks to a tunnel address",
+      "Expected": "BEH-RAT",
+      "Got": "BEH-RAT",
+      "Confidence": "high",
+      "Ok": true,
+      "Rules": [
+        "BEH-RAT"
+      ]
+    },
+    {
+      "Id": "story-rat-hidden",
+      "What": "behavior malware",
+      "Note": "Starts with Windows, hidden PowerShell, odd address",
+      "Expected": "BEH-RAT",
+      "Got": "BEH-RAT",
+      "Confidence": "medium",
+      "Ok": true,
+      "Rules": [
+        "BEH-RAT"
+      ]
+    },
+    {
+      "Id": "story-stealer",
+      "What": "behavior malware",
+      "Note": "Opens the browser's login file, then talks to an odd address",
+      "Expected": "BEH-STEAL",
+      "Got": "BEH-STEAL",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "BEH-STEAL"
+      ]
+    },
+    {
+      "Id": "story-miner",
+      "What": "behavior malware",
+      "Note": "Mining pool and starts by itself",
+      "Expected": "BEH-MINE",
+      "Got": "BEH-MINE",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "BEH-MINE"
+      ]
+    },
+    {
+      "Id": "story-keylogger",
+      "What": "behavior malware",
+      "Note": "Has key logging code, starts by itself, sends",
+      "Expected": "BEH-KEYS",
+      "Got": "BEH-KEYS",
+      "Confidence": "medium",
+      "Ok": true,
+      "Rules": [
+        "BEH-KEYS"
+      ]
+    },
+    {
+      "Id": "story-hide",
+      "What": "behavior malware",
+      "Note": "Adds a Defender exclusion, then sets itself to start",
+      "Expected": "BEH-HIDE",
+      "Got": "BEH-HIDE",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "BEH-HIDE"
+      ]
+    },
+    {
+      "Id": "story-reach",
+      "What": "behavior malware",
+      "Note": "Reaches into other programs and stays",
+      "Expected": "BEH-REACH",
+      "Got": "BEH-REACH",
+      "Confidence": "low",
+      "Ok": true,
+      "Rules": [
+        "BEH-REACH"
+      ]
+    },
+    {
+      "Id": "story-signed-stolen",
+      "What": "behavior malware",
+      "Note": "A signature does not hide a full story",
+      "Expected": "BEH-RAT",
+      "Got": "BEH-RAT",
+      "Confidence": "medium",
+      "Ok": true,
+      "Rules": [
+        "BEH-RAT"
+      ]
+    },
+    {
+      "Id": "calm-unsigned",
+      "What": "behavior legit",
+      "Note": "Unsigned, busy, online, opened by another program",
+      "Expected": "nothing",
+      "Got": "nothing",
+      "Confidence": "",
+      "Ok": true,
+      "Rules": []
+    },
+    {
+      "Id": "calm-busy-startup",
+      "What": "behavior legit",
+      "Note": "Starts with Windows and uses a lot of processor",
+      "Expected": "nothing",
+      "Got": "nothing",
+      "Confidence": "",
+      "Ok": true,
+      "Rules": []
+    },
+    {
+      "Id": "calm-injector",
+      "What": "behavior legit",
+      "Note": "A cheat with odd code that only goes online",
+      "Expected": "nothing",
+      "Got": "nothing",
+      "Confidence": "",
+      "Ok": true,
+      "Rules": []
+    },
+    {
+      "Id": "calm-lone-sensitive",
+      "What": "behavior legit",
+      "Note": "One thing alone, even a strong one",
+      "Expected": "nothing",
+      "Got": "nothing",
+      "Confidence": "",
+      "Ok": true,
+      "Rules": []
+    },
+    {
+      "Id": "calm-lone-net",
+      "What": "behavior legit",
+      "Note": "Game server tool on an odd port",
+      "Expected": "nothing",
+      "Got": "nothing",
+      "Confidence": "",
+      "Ok": true,
+      "Rules": []
+    },
+    {
+      "Id": "calm-chat-app",
+      "What": "behavior legit",
+      "Note": "Signed chat app that starts with Windows",
+      "Expected": "nothing",
+      "Got": "nothing",
+      "Confidence": "",
+      "Ok": true,
+      "Rules": []
+    },
+    {
+      "Id": "calm-backup",
+      "What": "behavior legit",
+      "Note": "Signed backup software reads browser files and starts with Windows",
+      "Expected": "nothing",
+      "Got": "nothing",
+      "Confidence": "",
+      "Ok": true,
+      "Rules": []
+    },
+    {
+      "Id": "calm-remote-help",
+      "What": "behavior legit",
+      "Note": "Signed remote help tool",
+      "Expected": "nothing",
+      "Got": "nothing",
+      "Confidence": "",
+      "Ok": true,
+      "Rules": []
+    },
+    {
+      "Id": "calm-antivirus",
+      "What": "behavior legit",
+      "Note": "Signed security software looks into other programs",
+      "Expected": "nothing",
+      "Got": "nothing",
+      "Confidence": "",
+      "Ok": true,
+      "Rules": []
+    },
+    {
+      "Id": "calm-windows",
+      "What": "behavior legit",
+      "Note": "A part of Windows",
+      "Expected": "nothing",
+      "Got": "nothing",
+      "Confidence": "",
+      "Ok": true,
+      "Rules": []
+    },
+    {
+      "Id": "calm-script-installer",
+      "What": "behavior legit",
+      "Note": "Installer that runs a hidden command",
+      "Expected": "nothing",
+      "Got": "nothing",
+      "Confidence": "",
+      "Ok": true,
+      "Rules": []
+    }
+  ],
+  "lab": null,
+  "changes": []
+}

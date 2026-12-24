@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-24",
+ "apps": 65,
+ "files": 1804,
+ "clean": 1750,
+ "unknown": 50,
+ "suspicious": 2,
+ "malicious": 2,
+ "note": "The 65 downloads marked fresh in manifest.json, scanned once before any rule was changed for them. Some are newer versions of apps that were tested before.",
+ "wrong": [
+  "bat: AsyncRAT (CODE-01)",
+  "Roblox Manager: Password stealer (STEAL-01, STEAL-03, SEND-01)",
+  "OBS Studio, built-in browser: Possible keylogger (LOG-02)",
+  "ffmpeg: Possible keylogger (LOG-01)"
+ ]
+}

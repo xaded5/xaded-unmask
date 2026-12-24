@@ -1,0 +1,3 @@
+Updates by itself: it asks, downloads, checks the file and restarts
+A small bar on every row shows how sure we are
+The bar no longer says safe when a file is Unknown

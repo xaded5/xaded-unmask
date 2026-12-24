@@ -1,0 +1,2 @@
+Coin logos come from the web3icons project (https://github.com/0xa3k5/web3icons), MIT License.
+The logos are trademarks of their owners and are only used to show which coin an address is for.
