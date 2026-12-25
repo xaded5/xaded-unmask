@@ -6,6 +6,11 @@ exit /b
 #>
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
+# Hidden next to the clock already? Then opening the app again brings that one back, and does not start a second one.
+if (-not $env:XADED_FILE -and -not $env:XADED_AUTO) {
+    $wake = $null; try { $wake = [Threading.EventWaitHandle]::OpenExisting('Local\XadedUnmask.Show') } catch { $Error.Clear() }
+    if ($wake) { [void]$wake.Set(); $wake.Dispose(); exit 0 }
+}
 
 # Give the app its own taskbar identity, so it shows its own icon instead of PowerShell's
 Add-Type -Namespace Xaded -Name Shell -MemberDefinition '[DllImport("shell32.dll")] public static extern int SetCurrentProcessExplicitAppUserModelID([MarshalAs(UnmanagedType.LPWStr)] string id); [DllImport("shell32.dll")] public static extern int SHQueryUserNotificationState(out int state);'
@@ -53,7 +58,7 @@ $themes = [ordered]@{
     'Mono' = New-Theme @(120,120,145) @(215,215,235) @(230,230,255) @(10,10,14) @(34,34,44) @(62,62,82) @(246,246,250) @(234,236,242) @(160,160,185) @(80,80,100) @(95,95,118) @(58,58,74) @(40,40,55) @(115,115,135)
 }
 $settingsFile = Join-Path $env:APPDATA 'XadedChecker\settings.json'
-$settings = @{ Theme = 'Violet Night'; Snow = 2; ShowStart = $true; AskAdmin = $true; Sensitivity = 1; Trusted = @(); CustomAccent = $null; Character = ''; TextSize = 0
+$settings = @{ Theme = 'Violet Night'; Snow = 2; ShowStart = $true; AskAdmin = $true; CloseToTray = $false; Sensitivity = 1; Trusted = @(); CustomAccent = $null; Character = ''; TextSize = 0
               Sounds = $true; Notify = $true; Calm = $false; AutoQuick = $false; Music = $true; Background = $true; Song = ''; MusicVolume = 0.12; SongTitle = ''; SongArtist = ''; SongCover = ''
               Weather = 0; AnimSpeed = 1; Language = 0; Compact = $false; ContextMenu = $true; WatchDownloads = $true; Schedule = 0; ScheduledExe = ''; Ignore = @(); SecretUnlocked = $false; CheckUpdates = $true; UpdateLater = ''; Badges = @()
               XP = 0; XPDay = ''; XPToday = 0; Codes = @(); MadeTheme = ''; Seasonal = $true; Speech = $true; Outfit = 0; LastDay = ''; UndoLog = @(); StartupOff = @(); SeasonSkip = ''; Pinned = @(); SortBy = 0; TrustInfo = @(); StartupGuard = $true; BundleCheck = $true; TourDone = $false; SeenNews = ''; LeftOff = @(); BgSong = 0; DefenderScan = $false; BehaviorWatch = $false; Offline = $false; Reputation = $false; VtKey = ''; TrustMoved = $false }
@@ -3924,7 +3929,7 @@ function Get-Features {
     & $add 'Start screen' 'Back to the first screen' 0x1F3E0 'menu beginning intro' 'start' '' 0
     & $add 'Themes' 'Colors for the whole app' 0x1F3A8 'color colour dark light look appearance skin' 'set' '' 7
     foreach ($o in @(@('Falling effects', 'Snow, petals, rain and more', 0x2728, 'snow weather particles sakura', 'seg:Weather:0'), @('Detection sensitivity', 'Relaxed, Balanced or Strict', 0x2696, 'strict false positives flags settings', 'seg:Sensitivity:0'), @('Text size', 'Make the words bigger', 0x1F50D, 'font large zoom read small', 'seg:TextSize:0'), @('Language', 'Change the language of the app', 0x1F310, 'english spanish translate', 'seg:Language:0'), @('Sound effects', 'Chimes and alerts', 0x1F514, 'sound mute audio noise volume', 'opt:Sounds'), @('Notifications', 'A pop-up when a check finishes', 0x1F514, 'popup notify toast alert', 'opt:Notify'), @('Background music', 'Pick a song or turn it off', 0x1F3B5, 'song mute audio calm rainy starlight', 'seg:BgSong:0'), @('Start screen music', 'Play or mute it', 0x1F3B5, 'song mute intro', 'opt:Music'),
-                         @('Show the start screen', 'Skip it when the app opens', 0x1F3E0, 'intro skip', 'opt:ShowStart'), @('Run as administrator', 'Ask for a deeper check', 0x1F512, 'admin uac permission', 'opt:AskAdmin'), @('Check on startup', 'Quick Check every time the app opens', 0x26A1, 'automatic auto scan', 'opt:AutoQuick'), @('Reduce motion', 'Stops the moving effects', 0x1F319, 'lag slow fps animation performance calm', 'opt:Calm'), @('Seasonal looks', 'Christmas, Halloween and more', 0x1F381, 'hat holiday christmas halloween santa', 'opt:Seasonal'), @('Compact mode', 'Smaller buttons for laptops', 0x1F4CC, 'small laptop screen', 'opt:Compact'), @('Download guard', 'Checks new downloads by itself', 0x1F4E5, 'realtime automatic protect downloads', 'opt:WatchDownloads'), @('Startup guard', 'Tells you when a program adds itself to startup', 0x1F680, 'boot autostart protect', 'opt:StartupGuard'), @('Right-click check', 'Check a file from its right-click menu', 0x1F50D, 'context menu explorer', 'opt:ContextMenu'), @('Scheduled check', 'Every day or every Sunday', 0x1F4C5, 'schedule automatic daily weekly', 'seg:Schedule:0'), @('Check for updates', 'Tells you about a newer version', 0x2B06, 'update version new', 'opt:CheckUpdates'), @('Offline mode', 'Nothing is ever asked online', 0x1F310, 'internet private privacy network', 'opt:Offline'), @('Ask others about a fingerprint', 'Look up known files, never sends the file', 0x1F310, 'reputation virustotal hash lookup online', 'opt:Reputation'))) { & $add $o[0] $o[1] $o[2] $o[3] 'set' $o[4] 0 }
+                         @('Show the start screen', 'Skip it when the app opens', 0x1F3E0, 'intro skip', 'opt:ShowStart'), @('Run as administrator', 'Ask for a deeper check', 0x1F512, 'admin uac permission', 'opt:AskAdmin'), @('Keep running when you close it', 'Hide it next to the clock instead', 0x1F4CC, 'system tray background minimize close hide', 'opt:CloseToTray'), @('Check on startup', 'Quick Check every time the app opens', 0x26A1, 'automatic auto scan', 'opt:AutoQuick'), @('Reduce motion', 'Stops the moving effects', 0x1F319, 'lag slow fps animation performance calm', 'opt:Calm'), @('Seasonal looks', 'Christmas, Halloween and more', 0x1F381, 'hat holiday christmas halloween santa', 'opt:Seasonal'), @('Compact mode', 'Smaller buttons for laptops', 0x1F4CC, 'small laptop screen', 'opt:Compact'), @('Download guard', 'Checks new downloads by itself', 0x1F4E5, 'realtime automatic protect downloads', 'opt:WatchDownloads'), @('Startup guard', 'Tells you when a program adds itself to startup', 0x1F680, 'boot autostart protect', 'opt:StartupGuard'), @('Right-click check', 'Check a file from its right-click menu', 0x1F50D, 'context menu explorer', 'opt:ContextMenu'), @('Scheduled check', 'Every day or every Sunday', 0x1F4C5, 'schedule automatic daily weekly', 'seg:Schedule:0'), @('Check for updates', 'Tells you about a newer version', 0x2B06, 'update version new', 'opt:CheckUpdates'), @('Offline mode', 'Nothing is ever asked online', 0x1F310, 'internet private privacy network', 'opt:Offline'), @('Ask others about a fingerprint', 'Look up known files, never sends the file', 0x1F310, 'reputation virustotal hash lookup online', 'opt:Reputation'))) { & $add $o[0] $o[1] $o[2] $o[3] 'set' $o[4] 0 }
     $finder.list = @($out); $finder.list
 }
 # every word has to match somewhere. A match at the start of the name comes first.
@@ -5475,6 +5480,7 @@ $settingsPanel = New-ScrollPage $settingsUi {
         $g.DrawString('Options', $settingsHead, $ink, [single]$x0, [single]$y); $y += 32
         foreach ($opt in @(@('ShowStart', (L 'Show the start screen when opening'), (L 'The animated screen with the tabs and "click to start".')),
                            @('AskAdmin', (L 'Ask to run as administrator'), (L 'Lets the checker look deeper. Turn off to always run a limited check.')),
+                           @('CloseToTray', 'Keep running when you close it', 'The X hides the app next to the clock, so Download guard and the other guards keep working. Right-click the mask there to quit.'),
                            @('AutoQuick', (L 'Check on startup'), (L 'Runs a Quick Check automatically every time the app opens.')),
                            @('Calm', (L 'Reduce motion'), (L 'Stops the bouncing, spinning and falling effects. Easier on the eyes and on slower PCs.')),
                            @('Seasonal', 'Seasonal looks', 'Dresses up for Halloween, Christmas and Valentine''s. Picking a theme turns it off for now.'),
@@ -6360,7 +6366,7 @@ $reportUrl = 'https://xaded-reports.unmasked.workers.dev'   # your own report re
 # The app reads latest.json on your own website and nothing else. It always asks first, only takes a newer build,
 # and only uses a file that matches the size and SHA-256 written there. The old version stays until the new one has started.
 $siteUrl = 'https://xaded5.github.io/xaded-unmask/'   # your website, with a slash at the end, like https://you.github.io/xaded-unmask/ . While it is empty, updates are off.
-$appBuild = 202612250006   # build.ps1 fills this in, so every build knows if another one is newer
+$appBuild = 202612250036   # build.ps1 fills this in, so every build knows if another one is newer
 $siteOk = $siteUrl -match '^https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+/([A-Za-z0-9._~-]+/)*$'
 $officialUrl = if ($siteOk) { $siteUrl } else { '' }
 $update = @{ ps = $null; handle = $null; newest = ''; info = $null; next = [DateTime]::MinValue; asked = $false; job = $null; jobHandle = $null; sync = $null; shown = -1; manual = $false }
@@ -8013,6 +8019,7 @@ $newsGroups = @(
         @(0x1F6E1, 'Download guard', 'Looks inside new programs as soon as they finish downloading, while the app is open.'),
         @(0x1F3B5, 'Two new songs', 'Rainy Day and Starlight. Switch with the arrows next to the music button.'),
         @(0x1F496, 'Support page', 'Leave a tip in crypto if you want to. Every check stays free.'),
+        @(0x1F4CC, 'Close it to the tray', 'Keep running now hides the app next to the clock. Settings has a switch so the X always does that.'),
         @(0x2B06, 'Updates by itself', 'When a new version is out, the app asks you, downloads it, checks it and restarts.'),
         @(0x1F4CA, 'How sure, on every row', 'The results list has a small bar for each file, so you do not have to open them one by one.'),
         @(0x1F441, 'Behavior watch', 'Links what programs do over time, like settling into startup and reaching into your browser. It only tells you. Turn it on in Tools.'),
@@ -8197,7 +8204,29 @@ Step-Curtain 0.87
 # Tray icon, "click to re-open" notification and close confirmation
 $tray = New-Object Windows.Forms.NotifyIcon -Property @{ Icon=$icon; Text='Xaded Unmask - click to open'; Visible=$true }
 $script:lastState = 'Maximized'
-$reopen = { $form.WindowState = $script:lastState; $form.Activate() }
+$inTray = @{ on = $false; told = $false; wake = $null; offered = '' }
+$reopen = {
+    if ($inTray.on) { $inTray.on = $false; $trayTimer.Stop(); if ($inTray.wake) { $inTray.wake.Dispose(); $inTray.wake = $null }; $form.Show() }
+    $form.WindowState = $script:lastState; $form.Activate()
+}
+function Hide-ToTray {
+    if ($inTray.on) { return }
+    $script:skipBalloon = $true; $form.WindowState = 'Minimized'; $script:skipBalloon = $false; $inTray.on = $true; $form.Hide()
+    try { $inTray.wake = New-Object Threading.EventWaitHandle($false, [Threading.EventResetMode]::AutoReset, 'Local\XadedUnmask.Show') } catch { $inTray.wake = $null }
+    $trayTimer.Start()
+    if (-not $inTray.told) { $inTray.told = $true; Add-Toast @{ Title = (L 'Xaded Unmask is still running'); Line = 'It is next to the clock.'; Sub = 'Click the mask to open it. Right-click it to quit.'; Life = 7; Open = $true; Sound = 'none'; OnClick = { Show-App } } }
+}
+# While it is hidden: come back when the app is opened again, and say it once if there is an update
+$trayTimer = New-Object Windows.Forms.Timer -Property @{ Interval = 400 }
+$trayTimer.Add_Tick({
+    if ($inTray.wake -and $inTray.wake.WaitOne(0)) { Show-App; return }
+    if ($update.info -and -not $update.asked -and $inTray.offered -ne $update.info.Build) { $inTray.offered = $update.info.Build; Add-Toast @{ Title = (L 'Update available'); Line = 'A new version of Xaded Unmask is ready.'; Sub = 'Click here to see it.'; Life = 12; Open = $true; Sound = 'none'; OnClick = { Show-App } } }
+})
+$trayMenu = New-Object Windows.Forms.ContextMenuStrip; $tray.ContextMenuStrip = $trayMenu
+[void]$trayMenu.Items.Add('Open Xaded Unmask', $null, { Show-App })
+[void]$trayMenu.Items.Add('Quick Check', $null, { Show-App; if (-not $script:scanning -and -not $script:fileChecking) { $view.checkType = 'QuickScan'; Start-Check 'QuickScan' } })
+[void]$trayMenu.Items.Add('-')
+[void]$trayMenu.Items.Add('Quit', $null, { $script:forceClose = $true; $form.Close() })
 $tray.Add_MouseClick({ if ($_.Button -eq 'Left') { & $reopen } })
 
 $form.Add_Resize({
@@ -8209,18 +8238,13 @@ $form.Add_Resize({
 })
 function Show-CloseDialog {
     Show-FancyDialog (L 'Wait a sec!') (L 'Leaving already?') (L "Keep running hides the app. Your check keeps going.`nClose app stops your check and quits.") @(
-        @{ Text = (L 'KEEP RUNNING'); Note = (L 'Hide it for now'); Result = 'No'; From = @(0,190,240); To = @(124,77,255); Safe = $true },
+        @{ Text = (L 'KEEP RUNNING'); Note = 'Next to the clock'; Result = 'No'; From = @(0,190,240); To = @(124,77,255); Safe = $true },
         @{ Text = (L 'CLOSE APP'); Note = (L 'Quit Xaded Unmask'); Result = 'Yes'; From = @(255,95,150); To = @(190,40,110) }) $form
 }
 
 $form.Add_FormClosing({
+    if ($_.CloseReason -eq 'UserClosing' -and -not $script:forceClose -and ($settings.CloseToTray -or (Show-CloseDialog) -eq 'No')) { $_.Cancel = $true; Hide-ToTray; return }
     Stop-Behave
-    if ($_.CloseReason -ne 'UserClosing' -or $script:forceClose) { return }
-    $choice = Show-CloseDialog
-    if ($choice -eq 'No') {
-        $_.Cancel = $true
-        $form.WindowState = 'Minimized'
-    }
 })
 
 if ($autoRun) { $script:skipBalloon = $true; $form.WindowState = 'Minimized' }
@@ -8234,5 +8258,6 @@ try { [Xaded.Pump]::Stop() } catch { }
 if ($live.on) { $live.sync.Stop = $true }
 if ($sguard.sync) { $sguard.sync.Stop = $true }
 Stop-Background
-$tray.Dispose()
-exit 0
+$trayTimer.Stop(); $tray.Dispose()
+if ($behave.handle) { try { [void]$behave.handle.AsyncWaitHandle.WaitOne(3000) } catch { } }
+[Environment]::Exit(0)   # really quit: a helper that is still busy must not keep a hidden copy running

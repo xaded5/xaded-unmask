@@ -1,10 +1,11 @@
 {
   "version": "1.4.2",
-  "build": "202612250006",
-  "size": 8306688,
-  "sha256": "c443ff99b59fa51f85a54b47fa567f2b84263166c744c2aa332294a482d269ab",
+  "build": "202612250036",
+  "size": 8309760,
+  "sha256": "c08ea8300f119d033ad0fedbd864793db62adaf9b008e89fde5c98b0feff118a",
   "notes": [
-    "This is a test update. If you can read this, updates work.",
-    "Tools > Is my copy real? now shows the build number"
+    "Close the window and it keeps running next to the clock. Settings has a switch for it",
+    "Opening the app again brings the hidden one back",
+    "Fixed: the X no longer turns Behavior watch off, and Close app always quits fully"
   ]
 }
