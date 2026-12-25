@@ -3,7 +3,7 @@
   "reviews": [
     {
       "when": "2026-12-24T16:00:37.2312155-05:00",
-      "reviewer": "Claude, for xadedd",
+      "reviewer": "project review",
       "reason": "First version of the new collection: 203 apps, made-up malware and behavior stories",
       "changes": 1,
       "first": [
@@ -12,7 +12,7 @@
     },
     {
       "when": "2026-12-24T16:07:44.8277503-05:00",
-      "reviewer": "Claude, for xadedd",
+      "reviewer": "project review",
       "reason": "Roblox Manager may be Suspicious: it really can import a login from the browser and post to a webhook",
       "changes": 1,
       "first": [

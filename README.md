@@ -1,10 +1,10 @@
 # Xaded Unmask
 
+<a href="https://xaded5.github.io/xaded-unmask/"><img src="docs/img/banner.png" width="100%" alt="Malware, or a false positive? Two results next to each other: a test file that only changes game memory is clean, and a test file with password stealer code is malicious."></a>
+
 Is that cheat, executor or mod really malware, or just a false positive? Xaded Unmask is a free Windows app that looks inside the file and tells you what it found, in plain English.
 
 **[Download it from the website](https://xaded5.github.io/xaded-unmask/)** for Windows 10 and 11. One file, nothing to install.
-
-<img src="docs/img/result_clean.png" width="380" alt="A test file that is clean"> <img src="docs/img/result_bad.png" width="380" alt="A test file with password stealer code">
 
 Antivirus apps flag almost every cheat, because cheats change game memory and hide their code. Xaded Unmask keeps what is **normal for cheats** apart from what is **actually harmful**.
 
@@ -41,7 +41,7 @@ Every rule is tested on 203 legitimate apps (11,011 files) before it goes into t
 It has not been measured against a real malware collection, so there is no detection rate here.
 
 - [Test report](https://xaded5.github.io/xaded-unmask/test-report.html)
-- [What is not proven yet](AUDIT.md)
+- [What is proven, and what is not](AUDIT.md)
 - [How the tests and rules work](tests/README.md)
 
 ## Build it yourself

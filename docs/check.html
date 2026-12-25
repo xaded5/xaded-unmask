@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Check your copy of Xaded Unmask</title>
-<meta name="claude:search" content="Official copy checker for Xaded Unmask, a free Windows app that checks whether cheats, executors and downloads are really dangerous. Drop your copy of the file on the page and it says if it is the real one or not, by comparing SHA-256 fingerprints drawn as two round prints. The file stays on your computer. Also known as a checksum checker, hash verifier or safe download page.">
 <meta name="description" content="Drop your copy on the page and see if it matches the official one. It never leaves your computer.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Xaded Unmask"><meta property="og:title" content="Is your copy of Xaded Unmask real?"><meta property="og:description" content="Drop your copy on the page and see if it matches the official one. It never leaves your computer.">
 <meta property="og:url" content="https://xaded5.github.io/xaded-unmask/check.html"><meta property="og:image" content="https://xaded5.github.io/xaded-unmask/img/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A black mask with watching eyes, and the words: Malware, or a false positive?">
@@ -92,7 +91,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 <div class="big" id="ver"></div>
 <p>Free, for Windows 10 and 11. It checks if a cheat, executor or download is really dangerous or just a false alarm.</p>
 <a class="btn solid" id="get" href="XadedUnmask.exe" download>Download for Windows</a>
-<p id="ask" role="status" style="margin-top:22px;font-weight:700" hidden></p>
+
 </div>
 <dl>
 <div><dt>File</dt><dd>XadedUnmask.exe</dd></div>
@@ -123,7 +122,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 <script>
 /* The official release. build.ps1 fills in the line below every time the app is built. */
 const RELEASE = { version: '1.4.2', date: '2026-12-24', size: 8309760, sha: 'c08ea8300f119d033ad0fedbd864793db62adaf9b008e89fde5c98b0feff118a' };
-/* Leave this empty: the button then downloads the XadedUnmask.exe that sits next to this page. Only fill it in if you host the file somewhere else. */
+/* Another place to download from. Empty means the XadedUnmask.exe next to this page. */
 const DOWNLOAD = '';
 /* Fingerprints of older official versions, like { version: '1.4.1', sha: '...' } */
 const OLDER = [];
@@ -178,7 +177,6 @@ async function countDownloads() {
   } catch (e) { /* the button still works without it */ }
 }
 countDownloads();
-if ('claude' in self || /claude/.test(location.hostname)) $('get').onclick = e => { e.preventDefault(); $('ask').textContent = 'Downloads are switched off in this preview. On your own site, this button downloads the app.'; $('ask').hidden = false; };
 
 const drop = $('drop');
 $('pick').onclick = () => $('file').click(); drop.onclick = () => $('file').click();

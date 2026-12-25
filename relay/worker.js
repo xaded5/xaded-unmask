@@ -1,6 +1,6 @@
 // Xaded Unmask report relay, for Cloudflare Workers.
-// The app sends a report here. This passes it on to your private Discord channel.
-// Your webhook stays in a secret called DISCORD_WEBHOOK, so it is never inside the app.
+// The app sends a report here. This passes it on to a private Discord channel.
+// The address of that channel is a secret called DISCORD_WEBHOOK. It is never in the app or in this repo.
 
 const START = 'Xaded Unmask: this result looks wrong';
 const recent = new Map(); // address -> times it sent something, only kept in memory

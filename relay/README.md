@@ -1,30 +1,22 @@
-# Get reports in your own Discord channel
+# Where a report goes
 
-The app's code is public, so a Discord webhook inside it could be taken by anyone and used to spam your channel or delete the webhook. This small relay keeps it secret. It is free and takes about 5 minutes.
+When someone presses **Did we get this wrong? Tell us** and then **Send**, the app sends the report to this small program. It runs on Cloudflare Workers and passes the report on to a private Discord channel, where xadedd reads it.
 
-## 1. Make the webhook
+It exists so that the address of that channel is not inside the app, where anyone could take it and misuse it.
 
-1. In your Discord server, make a private channel, like `#wrong-results`.
-2. Open **Server Settings > Integrations > Webhooks** and create one for that channel.
-3. Press **Copy Webhook URL**. Do not post it anywhere.
+## What is in a report
 
-## 2. Make the relay
+- The file's name, size and fingerprint (SHA-256)
+- What the app found, and why. This can include the folder the file was in
+- Who signed the file, if anyone did, and the version of the app
+- The note you typed, if you typed one
 
-1. Make a free account at [dash.cloudflare.com](https://dash.cloudflare.com) and open **Workers & Pages**.
-2. Choose **Create application**, create a Worker (the Hello World one is fine), name it `xaded-reports` and press **Deploy**.
-3. Open the Worker's code editor, delete what is there, paste everything from `worker.js`, then press **Deploy**.
-4. Go to the Worker's **Settings > Variables and Secrets > Add**. Pick the type **Secret**, name it `DISCORD_WEBHOOK`, paste your webhook URL and press **Deploy**.
+**Never the file itself.** You see the whole report before it is sent, and your Windows user name is taken out of it.
 
-Open the Worker's address, which ends in `.workers.dev`. It should say "Xaded Unmask report relay is running."
+## What happens to it
 
-## 3. Tell the app
+- This program does not save reports. It only passes them on.
+- It keeps the sender's internet address in memory for a short time, to stop someone from sending too many. The address is not passed on.
+- Offline mode in the app turns reports off.
 
-Put that address in `$reportUrl` in `src/pc_safety_check.bat`, then run `build.ps1`:
-
-    $reportUrl = 'https://xaded-reports.YOURNAME.workers.dev'
-
-## Good to know
-
-- People read the whole report first, and it is only sent when they press Send.
-- It holds the file's name, size and fingerprint, what the app found, and their note. Never the file itself.
-- The relay does not save anything. It lets one address send 3 reports every 10 minutes.
+All of the code is in [worker.js](worker.js).
