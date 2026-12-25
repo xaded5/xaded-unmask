@@ -10,10 +10,10 @@
 [![Latest release](https://img.shields.io/github/v/release/xaded5/xaded-unmask?label=release&color=4326cf)](https://github.com/xaded5/xaded-unmask/releases/latest)
 [![Windows 10 and 11](https://img.shields.io/badge/Windows-10_%7C_11-4326cf)](https://xaded5.github.io/xaded-unmask/)
 [![Free](https://img.shields.io/badge/price-free-4326cf)](https://xaded5.github.io/xaded-unmask/)
-[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/Dc6GyjTDpa)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/8q7nh4ZbyX)
 [![Tested on 203 apps](https://img.shields.io/badge/tested_on-203_apps-4326cf)](https://xaded5.github.io/xaded-unmask/test-report.html)
 
-**[Website and download](https://xaded5.github.io/xaded-unmask/)** | **[Check your copy](https://xaded5.github.io/xaded-unmask/check.html)** | **[Test report](https://xaded5.github.io/xaded-unmask/test-report.html)** | **[Discord](https://discord.gg/Dc6GyjTDpa)**
+**[Website and download](https://xaded5.github.io/xaded-unmask/)** | **[Check your copy](https://xaded5.github.io/xaded-unmask/check.html)** | **[Test report](https://xaded5.github.io/xaded-unmask/test-report.html)** | **[Discord](https://discord.gg/8q7nh4ZbyX)**
 
 </div>
 
@@ -141,12 +141,12 @@ Download this repo and run `build.ps1` on Windows. It uses the compiler that com
 
 ## Community
 
-Questions, ideas, or something it got wrong? **[Join the Discord](https://discord.gg/Dc6GyjTDpa)**.
+Questions, ideas, or something it got wrong? **[Join the Discord](https://discord.gg/8q7nh4ZbyX)**.
 
 ---
 
 <div align="center">
 
-Made by **xadedd** | Discord: **xaded59** | **[Join the server](https://discord.gg/Dc6GyjTDpa)**
+Made by **xadedd** | Discord: **xaded59** | **[Join the server](https://discord.gg/8q7nh4ZbyX)**
 
 </div>
