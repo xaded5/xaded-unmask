@@ -6360,7 +6360,7 @@ $reportUrl = 'https://xaded-reports.unmasked.workers.dev'   # your own report re
 # The app reads latest.json on your own website and nothing else. It always asks first, only takes a newer build,
 # and only uses a file that matches the size and SHA-256 written there. The old version stays until the new one has started.
 $siteUrl = 'https://xaded5.github.io/xaded-unmask/'   # your website, with a slash at the end, like https://you.github.io/xaded-unmask/ . While it is empty, updates are off.
-$appBuild = 202612242336   # build.ps1 fills this in, so every build knows if another one is newer
+$appBuild = 202612250006   # build.ps1 fills this in, so every build knows if another one is newer
 $siteOk = $siteUrl -match '^https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+/([A-Za-z0-9._~-]+/)*$'
 $officialUrl = if ($siteOk) { $siteUrl } else { '' }
 $update = @{ ps = $null; handle = $null; newest = ''; info = $null; next = [DateTime]::MinValue; asked = $false; job = $null; jobHandle = $null; sync = $null; shown = -1; manual = $false }
@@ -7430,7 +7430,7 @@ function Get-RealRows {
     if (-not $exe -or -not (Test-Path -LiteralPath $exe -PathType Leaf)) { New-ToolRow 'info' 'You are running the script version' 'This works with XadedUnmask.exe. You can still compare two copies with the button above.' }
     else {
         if (-not $script:ownPrint) { try { $script:ownPrint = (Get-FileHash -LiteralPath $exe -Algorithm SHA256 -ErrorAction Stop).Hash } catch { New-ToolRow 'warn' 'Could not read the fingerprint' $_.Exception.Message; return } }
-        New-ToolRow 'info' 'The fingerprint of the copy you are using' "$(($script:ownPrint -split '(.{8})' | Where-Object { $_ }) -join ' ')   (V$appVersion, $('{0:N1}' -f ((Get-Item -LiteralPath $exe).Length / 1MB)) MB)"
+        New-ToolRow 'info' 'The fingerprint of the copy you are using' "$(($script:ownPrint -split '(.{8})' | Where-Object { $_ }) -join ' ')   (V$appVersion, build $appBuild, $('{0:N1}' -f ((Get-Item -LiteralPath $exe).Length / 1MB)) MB)"
         New-ToolRow 'info' 'Now check it on the official page' 'Drop XadedUnmask.exe on the official download page. Do not only trust the number here, because a fake app could show a fake number.'
     }
     if ($script:realOther) {

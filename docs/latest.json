@@ -1,11 +1,10 @@
 {
   "version": "1.4.2",
-  "build": "202612242336",
+  "build": "202612250006",
   "size": 8306688,
-  "sha256": "5769514ee3d2f54e5ddfb86d8ad0b6f79b1c1055076cb2405ecc4357a81cf603",
+  "sha256": "c443ff99b59fa51f85a54b47fa567f2b84263166c744c2aa332294a482d269ab",
   "notes": [
-    "Updates by itself: it asks, downloads, checks the file and restarts",
-    "A small bar on every row shows how sure we are",
-    "The bar no longer says safe when a file is Unknown"
+    "This is a test update. If you can read this, updates work.",
+    "Tools > Is my copy real? now shows the build number"
   ]
 }
