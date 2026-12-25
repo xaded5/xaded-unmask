@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xaded Unmask</title>
 <meta name="claude:search" content="Website for Xaded Unmask, a free Windows app that looks inside cheats, executors, mods and cracked programs and says if they are really malware or a false positive. Visitors unmask three flagged files in a lineup, build a file and watch the verdict change, search the real apps it was tested on, check their own copy and download it. Also known as a false positive checker, malware scanner landing page or product site.">
+<meta name="description" content="A free Windows app that looks inside cheats, executors and mods and tells you why your antivirus flagged them.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Xaded Unmask"><meta property="og:title" content="Malware, or a false positive?"><meta property="og:description" content="A free Windows app that looks inside cheats, executors and mods and tells you why your antivirus flagged them.">
+<meta property="og:url" content="https://xaded5.github.io/xaded-unmask/"><meta property="og:image" content="https://xaded5.github.io/xaded-unmask/img/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A black mask with watching eyes, and the words: Malware, or a false positive?">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#4326cf">
 <link rel="icon" href="img/icon.png">
 <style>
 @font-face{font-family:Fredoka;src:url(fonts/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
@@ -238,6 +242,17 @@ const [y, m, d] = RELEASE.date.split('-').map(Number);
 put('ver', 'V' + RELEASE.version); put('facts', `XadedUnmask.exe, ${(RELEASE.size / 1048576).toFixed(1)} MB, released ${new Date(y, m - 1, d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}.`);
 const host = location.hostname.match(/^([\w-]+)\.github\.io$/), repo = location.pathname.split('/')[1], home = host && repo ? `https://github.com/${host[1]}/${repo}` : '';
 if (/^https:\/\//.test(DOWNLOAD)) $('get').href = DOWNLOAD;
+/* The button gives people the copy from GitHub Releases, because GitHub counts those downloads. It only does that when the release holds
+   exactly this version. In any other case it gives them the XadedUnmask.exe next to this page. */
+async function countDownloads() {
+  const m = location.hostname.match(/^([\w-]+)\.github\.io$/), repo = location.pathname.split('/')[1]; if (!m || !repo || DOWNLOAD) return;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${m[1]}/${repo}/releases/latest`); if (!r.ok) return;
+    const f = ((await r.json()).assets || []).find(a => a.name === 'XadedUnmask.exe' && a.state === 'uploaded'); if (!f || f.size !== RELEASE.size || (f.digest && f.digest !== 'sha256:' + RELEASE.sha)) return;
+    if (f.browser_download_url.startsWith(`https://github.com/${m[1]}/${repo}/releases/download/`)) $('get').href = f.browser_download_url;
+  } catch (e) { /* the button still works without it */ }
+}
+countDownloads();
 if ('claude' in self || /claude/.test(location.hostname)) $('get').onclick = e => { e.preventDefault(); $('ask').textContent = 'Downloads are switched off in this preview. On your own site, this button downloads the app.'; $('ask').hidden = false; };
 if (home) { $('repolink').href = home + '/tree/HEAD/tests'; $('repo').hidden = false; } if (/^https:\/\/(discord\.gg|discord\.com\/invite)\//.test(SERVER)) { $('server').href = SERVER; $('server').hidden = false; }
 const say = (s, a, b) => { $('drop').dataset.s = s; put('dt', a); put('dd', b); put('pick', 'Check another file'); };

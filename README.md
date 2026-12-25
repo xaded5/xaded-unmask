@@ -68,6 +68,7 @@ Have a Discord server? Put the invite in `const SERVER` in `docs/index.html` and
 1. Set `$siteUrl` in `src/pc_safety_check.bat` to your website, like `https://you.github.io/xaded-unmask/`. You only do this once.
 2. Write what changed in `whats-new.txt`, one short line each.
 3. Run `build.ps1`, then upload the whole folder to GitHub.
+4. To count downloads, open **Releases > Draft a new release**, make a new tag like `build-202612250036`, and add the same `docs/XadedUnmask.exe`. The button on the website uses it when it is exactly the version on the page. If you skip this, the button gives people the copy on the website, which is not counted.
 
 Everyone who has the app sees "A new version is ready" the next time it looks: when it opens, and every six hours. Nothing installs until they press Update now. Upload `docs/latest.json` and `docs/XadedUnmask.exe` together, because an update that does not match is thrown away.
 
